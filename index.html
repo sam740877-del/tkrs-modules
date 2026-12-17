@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Модули учёта для подрядчиков ТКРС</title>
+  <link rel="icon" type="image/png" href="./assets/pumpjack.png">
+  <link rel="stylesheet" href="./layout.css?v=demo-60">
+  <link rel="stylesheet" href="./max-demo.css">
+  <link rel="stylesheet" href="./implementation-demo.css?v=aligned-2">
+  <script defer src="./site.js?v=public-1"></script>
+  <script defer src="./layout.js"></script>
+  <script defer src="./max-demo.js"></script>
+  <script defer src="./implementation-demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="masthead" id="top">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top">
+        <img class="brand-icon" src="./assets/pumpjack.png" width="30" height="30" alt="">
+        <span class="brand-sign" aria-hidden="true"></span><span>Модули ТКРС</span>
+      </a>
+      <nav aria-label="Разделы сайта">
+        <a href="#modules">Модули</a>
+        <a href="#max">MAX</a>
+        <a href="#implementation">Внедрение</a>
+      </nav>
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="Цветовая тема" hidden>
+          <button type="button" data-color-theme="light" aria-pressed="true">Светлая</button>
+          <button type="button" data-color-theme="dark" aria-pressed="false">Тёмная</button>
+        </div>
+        <a class="header-contact" href="#contact">Запросить показ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="scope">Для нефтесервисных подрядчиков</p>
+          <h1 id="hero-title">Учёт и контроль на участке ТКРС</h1>
+          <p>Следите за поверками и заявками, находите электрооборудование и оборудование БПО по номеру. Документы и допуски тоже под контролем. Ответственный видит, каких документов не хватает и у каких истекает срок, чтобы вовремя обновить их и снизить риск штрафов и простоя.</p>
+          <ul class="hero-modules" aria-label="Четыре модуля">
+            <li><a href="#elektro">Учёт электрооборудования</a></li>
+            <li><a href="#requests">Учёт заявок</a></li>
+            <li><a href="#bpo">Учёт БПО</a></li>
+            <li><a href="#tb">Контроль документов и допусков</a></li>
+          </ul>
+          <div class="hero-trial">
+            <strong>Демоверсии на 60 дней бесплатно</strong>
+            <p>Для Windows. Можно попробовать два готовых модуля на своём участке.</p>
+            <ul aria-label="Бесплатные демоверсии">
+              <li><a href="#electro-demo">Учёт электрооборудования</a></li>
+              <li><a href="#requests-demo">Учёт заявок</a></li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="text-link" href="#contact">Запросить показ</a>
+          </div>
+        </div>
+        <figure class="hero-screen" data-frame="registry">
+          <a class="screen-clip" href="./assets/prototype/registry-light.webp" data-screen data-caption="Реестр электрооборудования" aria-label="Увеличить реестр оборудования">
+            <img src="./assets/prototype/registry-light.webp" width="1920" height="1080" alt="Реестр электрооборудования со сроками поверок и размещением приборов по бригадам" fetchpriority="high">
+          </a>
+          <figcaption><span>Модуль учёта электрооборудования · тестовые данные</span><a href="./assets/prototype/registry-light.webp" data-enlarge>Увеличить</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell section-space" id="modules" aria-labelledby="modules-title">
+      <div class="section-heading">
+        <h2 id="modules-title">Готовые модули</h2>
+      </div>
+      <article class="module-row" id="elektro">
+        <div class="module-copy">
+          <h3>Модуль учёта электрооборудования</h3>
+          <p class="promise">Подготовьте замену, пока прибор ещё в работе</p>
+          <p>Ответственный заранее получает предупреждение, у какого прибора заканчивается поверка, где он числится и до какой даты нужна замена.</p>
+          <ul>
+            <li>Видно, чем заменить прибор и останется ли бригада в комплекте.</li>
+            <li>Программа блокирует выдачу со склада при просроченной обязательной поверке.</li>
+            <li>По номеру прибора можно найти историю перемещений и его документы.</li>
+          </ul>
+          <div class="actions module-actions">
+            <a class="button" href="#contact" data-topic="Электро" data-intent="demo" aria-describedby="electro-demo" aria-label="Запросить демоверсию модуля учёта электрооборудования">Запросить демоверсию</a>
+            <a class="text-link" href="#contact" data-topic="Электро">Запросить показ</a>
+          </div>
+          <p class="download-status" id="electro-demo" tabindex="-1">Windows · 60 дней бесплатно · до 100 записей в реестре. Готовим установщик к выпуску.</p>
+        </div>
+        <figure class="module-screen desktop-tour" data-frame="verifications">
+          <div class="tour-controls" role="group" aria-label="Рабочий пример модуля учёта электрооборудования" hidden>
+            <button type="button" data-step="verifications" aria-pressed="true">Поверки</button>
+            <button type="button" data-step="stock" aria-pressed="false">Склад</button>
+            <button type="button" data-step="replacement" aria-pressed="false">Форма замены</button>
+          </div>
+          <a class="screen-clip" href="./assets/prototype/verifications-light.webp" data-screen data-caption="Ближайшие и просроченные поверки" aria-label="Увеличить экран приложения">
+            <img src="./assets/prototype/verifications-light.webp" width="1920" height="1080" alt="Экран поверок модуля учёта электрооборудования на тестовых данных" loading="lazy">
+          </a>
+          <figcaption><span data-frame-label aria-live="polite">Ближайшие и просроченные поверки</span><a href="./assets/prototype/verifications-light.webp" data-enlarge>Увеличить</a></figcaption>
+        </figure>
+      </article>
+
+      <article class="module-row" id="requests">
+        <div class="module-copy">
+          <h3>Модуль учёта заявок</h3>
+          <p class="promise">К утреннему селектору уже видно, где застряла работа</p>
+          <p>Мастер подаёт заявку один раз. Она закреплена за службой, а её срок и статус видны до закрытия.</p>
+          <ul>
+            <li>В очереди видно, что в работе, что просрочено и что ждёт приёмки мастером.</li>
+            <li>Мастер подтверждает результат или возвращает работу с причиной.</li>
+            <li>Руководитель может сравнить сроки по службам и разобрать спор по истории конкретной заявки.</li>
+          </ul>
+          <div class="actions module-actions">
+            <a class="button" href="#contact" data-topic="Заявки" data-intent="demo" aria-describedby="requests-demo" aria-label="Запросить демоверсию модуля учёта заявок">Запросить демоверсию</a>
+            <a class="text-link" href="#contact" data-topic="Заявки">Запросить показ</a>
+          </div>
+          <p class="download-status" id="requests-demo" tabindex="-1">Windows · 60 дней бесплатно · до 200 активных заявок. Готовим установщик к выпуску.</p>
+        </div>
+        <figure class="module-screen desktop-tour" data-frame="requests">
+          <div class="tour-controls" role="group" aria-label="Рабочий пример учёта заявок" hidden>
+            <button type="button" data-step="requests" aria-pressed="true">Все заявки</button>
+            <button type="button" data-step="queue" aria-pressed="false">После подачи</button>
+            <button type="button" data-step="history" aria-pressed="false">После приёмки</button>
+            <button type="button" data-step="statistics" aria-pressed="false">Статистика</button>
+          </div>
+          <a class="screen-clip" href="./assets/prototype/requests-light.webp" data-screen data-caption="Очередь заявок на тестовых данных" aria-label="Увеличить экран приложения">
+            <img src="./assets/prototype/requests-light.webp" width="1920" height="1080" alt="Активные заявки со службой, бригадой, сроком и статусом" loading="lazy">
+          </a>
+          <figcaption><span data-frame-label aria-live="polite">Очередь заявок на тестовых данных</span><a href="./assets/prototype/requests-light.webp" data-enlarge>Увеличить</a></figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="field section-space" id="max" aria-labelledby="max-title">
+      <div class="shell">
+        <div class="field-intro">
+          <h2 id="max-title">Работа с промысла через MAX</h2>
+          <p>Мастер бригады подаёт заявку с телефона через бота в MAX. Он делает это один раз, затем видит ход работы и принимает результат там же. Осваивать настольную программу и повторять заявку на каждом селекторе не нужно.</p>
+          <p>На ПК работают ответственные сотрудники. Например, главный энергетик или его заместитель ведёт реестр и подтверждает перемещения, а начальник службы разбирает заявки. Электромонтёр через MAX сообщает о выполнении или замене прибора с серийными номерами. По умолчанию он передаёт сведения на проверку начальнику. Начальник подтверждает или оспаривает операцию, и только подтверждённая замена меняет реестр.</p>
+          <p>Для отправки сообщения нужна связь на телефоне. Роли и порядок согласования можно настроить под участок. Выберите сценарий ниже, чтобы увидеть результат каждого действия в настольной программе.</p>
+        </div>
+        <div class="max-section-grid">
+          <div id="max-demo">
+            <figure class="mx-desktop" id="max-desktop-proof" hidden>
+              <a class="screen-clip" data-screen aria-label="Увеличить реальный экран программы">
+                <img width="1920" height="1080" alt="" decoding="async">
+              </a>
+              <figcaption class="mx-desktop-caption">
+                <div class="mx-caption-body">
+                  <span class="mx-source" data-desktop-source>Реальный скриншот приложения · тестовые данные</span>
+                  <span class="mx-outcome" data-desktop-outcome></span>
+                </div>
+                <a data-enlarge>Увеличить</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <details class="max-proof" id="demo-evidence" hidden>
+          <summary>Посмотреть реальный снимок из MAX</summary>
+          <figure class="max-proof-panel">
+            <figcaption data-evidence-note></figcaption>
+            <div class="max-crop"><img width="1080" height="2400" alt="" loading="lazy"></div>
+          </figure>
+        </details>
+        <div class="field-docs" id="electro-documents">
+          <h3>Документы в карточке</h3>
+          <p>Паспорт, сертификат поверки и акт привязаны к карточке прибора. В проводнике можно проверить комплект документов сразу по всем приборам одного типа. В сводке видно, какой копии не хватает у конкретного прибора.</p>
+          <figure class="module-screen desktop-tour field-docs-tour" data-frame="docs-card">
+            <div class="tour-controls" role="group" aria-label="Экраны документов модуля учёта электрооборудования" hidden>
+              <button type="button" data-step="docs-card" aria-pressed="true">Карточка</button>
+              <button type="button" data-step="docs-explorer" aria-pressed="false">Проводник</button>
+              <button type="button" data-step="docs-pdf" aria-pressed="false">Открытая копия</button>
+              <button type="button" data-step="docs-missing" aria-pressed="false">Нет копии</button>
+            </div>
+            <a class="screen-clip" data-screen href="./assets/prototype/docs-card-light.webp">
+              <img src="./assets/prototype/docs-card-light.webp" width="1152" height="730" alt="Учебные вложения в карточке газоанализатора ДЕМО-028" loading="lazy">
+            </a>
+            <figcaption><span data-frame-label aria-live="polite">Учебные вложения в карточке прибора</span><a data-enlarge href="./assets/prototype/docs-card-light.webp">Крупнее</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section-space" id="implementation" aria-labelledby="implementation-title">
+      <div class="section-heading">
+        <h2 id="implementation-title">БПО и ТБ под правила вашего участка</h2>
+        <p>Оборудование теряется при передачах, а просроченный допуск может обернуться штрафом или остановкой бригады. Эти модули настраиваются под ваши правила учёта, требования заказчика и ответственных.</p>
+        <p>Демоверсию собираю после того, как мы разберём ваши процессы. Опишите, что и как вы учитываете на участке, и я подготовлю сборку для бесплатной пробы на ограниченный срок.</p>
+      </div>
+      <div class="implementation-grid">
+        <article id="bpo">
+          <h3>Модуль учёта БПО</h3>
+          <p class="promise">Найдите оборудование по номеру и выясните, где возник перерасход</p>
+          <p>Видно, что передали со склада, у какой бригады числится оборудование и когда его нужно вернуть или проверить. По истории проще разобраться, на какой передаче оно потерялось.</p>
+          <p>Труба учитывается в штуках и метрах. Для расходников настроим ваши нормы, чтобы ответственный видел отклонения по бригадам.</p>
+          <div class="impl-demo" data-impl="bpo" aria-label="Демонстрация БПО" hidden>
+            <div class="impl-top">
+              <span>Демо · настройка под ваш участок</span>
+              <button type="button" data-play aria-label="Автопоказ БПО"><span data-play-icon aria-hidden="true">▶</span> <span data-play-label>Показать</span></button>
+            </div>
+            <div class="impl-screen">
+              <div class="impl-switch" role="group" aria-label="Разделы БПО">
+                <button type="button" data-view="consumables" aria-controls="impl-consumables" aria-pressed="true">Расходники</button>
+                <button type="button" data-view="pipes" aria-controls="impl-pipes" aria-pressed="false">Труба</button>
+              </div>
+              <div class="impl-pane" data-pane="consumables" id="impl-consumables">
+                <div class="impl-context">КРС-7 · Ведомость выдачи за декабрь</div>
+                <button class="impl-row" type="button" data-expand aria-expanded="false" aria-controls="impl-issue">
+                  <span><strong>Круг отрезной Ø125</strong><small>Выдано 12 из 20 шт. по норме</small></span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-issue" hidden>
+                  <div class="impl-form-row">
+                    <label for="impl-quantity">Планируемая выдача, шт.</label>
+                    <input id="impl-quantity" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" aria-describedby="impl-result">
+                  </div>
+                  <output class="impl-result" id="impl-result" for="impl-quantity" role="status"></output>
+                  <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-issue-log">История выдач</button>
+                  <ul class="impl-log" id="impl-issue-log" hidden>
+                    <li><time datetime="2026-12-03">3 дек.</time><span>КРС-7 · выдано 8 шт.</span></li>
+                    <li><time datetime="2026-12-09">9 дек.</time><span>КРС-7 · выдано 4 шт.</span></li>
+                  </ul>
+                </div>
+                <div class="impl-row impl-context-row"><span><strong>Перчатки защитные</strong><small>Выдано 18 из 30 пар по норме</small></span></div>
+              </div>
+              <div class="impl-pane" data-pane="pipes" id="impl-pipes" hidden>
+                <div class="impl-context">Остатки на складе БПО</div>
+                <button class="impl-row" type="button" data-expand aria-expanded="false" aria-controls="impl-pipe-log">
+                  <span><strong>НКТ 73</strong><small>40 шт. · 380 м на складе</small></span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-pipe-log" hidden>
+                  <strong>Последнее перемещение</strong>
+                  <dl class="impl-record">
+                    <div><dt>Откуда</dt><dd>Склад БПО</dd></div><div><dt>Куда</dt><dd>Бригада КРС-7</dd></div>
+                    <div><dt>Передано</dt><dd>8 шт. · 76 м</dd></div><div><dt>Дата</dt><dd>12 декабря 2026</dd></div>
+                  </dl>
+                </div>
+                <div class="impl-row impl-context-row"><span><strong>НКТ 60</strong><small>30 шт. · 285 м на складе</small></span></div>
+              </div>
+              <span class="impl-cursor" aria-hidden="true" hidden></span>
+            </div>
+            <div class="impl-caption" role="status" data-caption>Откройте позицию и измените количество выдачи.</div>
+          </div>
+          <a class="text-link" href="#contact" data-topic="БПО">Запросить демоверсию БПО</a>
+        </article>
+        <article id="tb">
+          <h3>Модуль контроля документов и допусков (ТБ)</h3>
+          <p class="promise">Успейте продлить допуск до выезда и во время работы на объекте</p>
+          <p>По сотруднику, технике и оборудованию видно, есть ли нужный пропуск, удостоверение или другой документ, где его копия и когда заканчивается срок.</p>
+          <p>Для людей и техники, которые уже в работе, настроим предупреждения с нужным запасом времени. Ответственный сможет подготовить продление до проверки или остановки работ.</p>
+          <div class="impl-demo" data-impl="tb" aria-label="Демонстрация ТБ" hidden>
+            <div class="impl-top">
+              <span>Демо · настройка под ваш участок</span>
+              <button type="button" data-play aria-label="Автопоказ ТБ"><span data-play-icon aria-hidden="true">▶</span> <span data-play-label>Показать</span></button>
+            </div>
+            <div class="impl-screen">
+              <div class="impl-switch" role="group" aria-label="Чьи документы показать">
+                <button type="button" data-view="vehicles" aria-controls="impl-vehicles" aria-pressed="true">Техника</button>
+                <button type="button" data-view="people" aria-controls="impl-people" aria-pressed="false">Люди</button>
+              </div>
+              <div class="impl-pane" data-pane="vehicles" id="impl-vehicles">
+                <div class="impl-context">Бригада КРС-7 · Документы на технику</div>
+                <button class="impl-row impl-alert" type="button" data-expand aria-expanded="false" aria-controls="impl-vehicle-detail">
+                  <span><strong>Истекает пропуск на машину</strong><small>ДЕМО-07 · на объекте</small></span><span class="impl-badge">10 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-vehicle-detail" hidden>
+                  <dl class="impl-record">
+                    <div><dt>Документ</dt><dd>Пропуск на объект</dd></div><div><dt>Действует до</dt><dd>25 декабря 2026</dd></div>
+                    <div><dt>Статус машины</dt><dd>На объекте · КРС-7</dd></div><div><dt>Ответственный</dt><dd>Диспетчер участка</dd></div>
+                  </dl>
+                  <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-vehicle-copy">Открыть копию пропуска</button>
+                  <div class="impl-document" id="impl-vehicle-copy" hidden>
+                    <span>Учебная копия · данные вымышлены</span>
+                    <strong>Пропуск на объект № ДЕМО-018</strong>
+                    <dl class="impl-record">
+                      <div><dt>Техника</dt><dd>ДЕМО-07</dd></div><div><dt>Срок действия</dt><dd>25.11.2026 — 25.12.2026</dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="impl-row impl-context-row"><span><strong>Пропуск на ДЕМО-12</strong><small>Действует до 26 января 2027</small></span></div>
+              </div>
+              <div class="impl-pane" data-pane="people" id="impl-people" hidden>
+                <div class="impl-context">Бригада КРС-7 · Документы сотрудников</div>
+                <button class="impl-row impl-alert" type="button" data-expand aria-expanded="false" aria-controls="impl-person-detail">
+                  <span><strong>Истекает срок обучения</strong><small>Оператор ТКРС · на вахте</small></span><span class="impl-badge">5 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-person-detail" hidden>
+                  <dl class="impl-record">
+                    <div><dt>Документ</dt><dd>Протокол проверки знаний</dd></div><div><dt>Действует до</dt><dd>20 декабря 2026</dd></div>
+                    <div><dt>Статус</dt><dd>На вахте · КРС-7</dd></div><div><dt>Ответственный</dt><dd>Специалист по охране труда</dd></div>
+                  </dl>
+                  <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-person-copy">Открыть копию протокола</button>
+                  <div class="impl-document" id="impl-person-copy" hidden>
+                    <span>Учебная копия · данные вымышлены</span>
+                    <strong>Протокол проверки знаний № ДЕМО-024</strong>
+                    <dl class="impl-record">
+                      <div><dt>Сотрудник</dt><dd>ДЕМО-024 · оператор ТКРС</dd></div><div><dt>Следующая проверка</dt><dd>20.12.2026</dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <button class="impl-row impl-alert" type="button" data-expand aria-expanded="false" aria-controls="impl-person-pass">
+                  <span><strong>Истекает пропуск помощника бурильщика</strong><small>ДЕМО-031 · на объекте</small></span><span class="impl-badge">7 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-person-pass" hidden>
+                  <dl class="impl-record">
+                    <div><dt>Документ</dt><dd>Личный пропуск на объект</dd></div><div><dt>Действует до</dt><dd>22 декабря 2026</dd></div>
+                    <div><dt>Статус</dt><dd>На объекте · КРС-7</dd></div><div><dt>Ответственный</dt><dd>Диспетчер участка</dd></div>
+                  </dl>
+                  <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-person-pass-copy">Открыть копию личного пропуска</button>
+                  <div class="impl-document" id="impl-person-pass-copy" hidden>
+                    <span>Учебная копия · данные вымышлены</span>
+                    <strong>Личный пропуск № ДЕМО-031</strong>
+                    <dl class="impl-record">
+                      <div><dt>Сотрудник</dt><dd>ДЕМО-031 · помощник бурильщика</dd></div><div><dt>Срок действия</dt><dd>22.11.2026 — 22.12.2026</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <span class="impl-cursor" aria-hidden="true" hidden></span>
+            </div>
+            <div class="impl-caption" role="status" data-caption>Откройте предупреждение или переключитесь на документы сотрудников.</div>
+          </div>
+          <a class="text-link" href="#contact" data-topic="ТБ">Запросить демоверсию ТБ</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact section-space" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div><h2 id="contact-title">Покажу на примере вашего участка</h2>
+        <p>Меня зовут Алексей. Я системный аналитик по образованию. Работал технологом КРС в нефтесервисе и координировал работу 20 бригад.</p>
+        <p>На участке я видел, сколько времени уходит на повторные заявки, поиск оборудования и проверку документов. Я сам разработал эти четыре модуля, чтобы у мастеров, служб и руководителей были под рукой сведения, от которых зависит работа бригады.</p>
+        <p>На созвоне вместе разберём, кто у вас ведёт учёт, кто принимает решения и на каком шаге чаще всего теряется время. Первый показ проведу в браузере.</p></div>
+        <div class="contact-form">
+          <label for="topic">Тема обращения</label>
+          <select id="topic" name="topic">
+            <option value="Электро">Модуль учёта электрооборудования</option><option value="Заявки">Модуль учёта заявок</option>
+            <option value="БПО">Модуль учёта БПО</option><option value="ТБ">Модуль контроля документов и допусков (ТБ)</option>
+          </select>
+          <div class="contact-process" id="contact-process" hidden>
+            <label for="process-details">Как устроена работа на вашем участке</label>
+            <textarea id="process-details" rows="3" placeholder="Что учитываете, кто отвечает и где сейчас возникают задержки"></textarea>
+          </div>
+          <button class="button" id="copy-request" type="button" hidden>Скопировать черновик</button>
+          <p id="request-status" role="status">Подготовьте обращение и отправьте его через удобный контакт ниже.</p>
+          <textarea id="request-text" aria-label="Черновик обращения" readonly hidden rows="4"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <nav class="footer-contacts" aria-label="Контакты Алексея">
+        <a href="tel:+79957722202"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>+7 (995) 772‑22‑02</a>
+        <a href="mailto:yapryntzev2010@yandex.ru"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>yapryntzev2010@yandex.ru</a>
+        <a href="https://t.me/forgotten_feel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7ZM10 14l5-5"/></svg>Telegram</a>
+        <a href="https://max.ru/u/f9LHodD0cOKd94w_YN5Na6RHvQ6XZJmPFayQuSIc2Rz3W8r3n0xcs-XrQyU"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-4.3-1L3 21l1-4.7A9 9 0 1 1 21 12Z"/><path d="M8 13.5v-3l4 3 4-3v3"/></svg>MAX</a>
+      </nav>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+  <dialog id="screen-viewer" aria-labelledby="screen-caption" closedby="any">
+    <div class="viewer-bar"><p id="screen-caption"></p><form method="dialog"><button class="viewer-close" aria-label="Закрыть скриншот" autofocus>×</button></form></div>
+    <div class="viewer-scroll" tabindex="0" aria-label="Скриншот с прокруткой"><img id="viewer-image" alt=""></div>
+    <a class="viewer-original" id="viewer-original" href="./assets/prototype/registry-light.webp" target="_blank" rel="noopener">Открыть оригинал</a>
+  </dialog>
+</body>
+</html>
