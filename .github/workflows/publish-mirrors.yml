@@ -1,0 +1,69 @@
+name: Publish showcase mirrors
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tkrs-showcase-production
+  cancel-in-progress: false
+
+jobs:
+  cloudflare:
+    name: Publish to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Prepare public site
+        run: |
+          mkdir -p "$RUNNER_TEMP/public"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/public" --exclude=.github
+          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://oil-service.cv/
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 40ad3e132665d45bd32f1a15498429bf
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npx --yes wrangler@4.175.0 pages deploy "$RUNNER_TEMP/public" --project-name oil-service --branch main --commit-hash "$(git rev-parse HEAD)"
+
+  gitverse:
+    name: Publish to GitVerse Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Prepare public site
+        run: |
+          mkdir -p "$RUNNER_TEMP/public"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/public" --exclude=.github
+          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://tkrs-uchet.gitverse.site/
+      - name: Update GitVerse repository
+        env:
+          GITVERSE_SSH_KEY: ${{ secrets.GITVERSE_PAGES_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          test -n "$GITVERSE_SSH_KEY"
+          key="$RUNNER_TEMP/gitverse-deploy.key"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$GITVERSE_SSH_KEY" > "$key")
+          export GIT_SSH_COMMAND="ssh -i \"$key\" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=\"$GITHUB_WORKSPACE/.github/gitverse-known-hosts\""
+          mirror="$RUNNER_TEMP/gitverse"
+          git clone --single-branch --branch main --depth 1 git@gitverse.ru:tkrs-uchet/tkrs-uchet.git "$mirror"
+          rsync -a --delete --exclude='/.git/' --exclude='/.gitverse/' "$RUNNER_TEMP/public/" "$mirror/"
+          git -C "$mirror" add --all
+          if ! git -C "$mirror" diff --cached --quiet; then
+            source_revision="$(git rev-parse HEAD)"
+            git -C "$mirror" -c user.name='TKRS Pages automation' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m "Publish GitHub revision ${source_revision}"
+            git -C "$mirror" push origin HEAD:main
+          fi
