@@ -7,9 +7,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-def render(site: Path, target: str) -> None:
+def render(site: Path, target: str, *, indexable: bool = False) -> None:
     index = site / "index.html"
     html = index.read_text(encoding="utf-8")
+    robots = '<meta name="robots" content="noindex">'
+    if html.count(robots) != 1:
+        raise ValueError("The source must include exactly one noindex tag")
     tags = {
         name: re.findall(rf'<meta property="og:{name}" content="([^"]+)">', html)
         for name in ("title", "description", "url", "image", "image:type", "image:width", "image:height")
@@ -39,6 +42,8 @@ def render(site: Path, target: str) -> None:
     target = target.rstrip("/") + "/"
     html = html.replace(f'property="og:url" content="{source_url}"', f'property="og:url" content="{target}"')
     html = html.replace(f'property="og:image" content="{source_image}"', f'property="og:image" content="{target}{image}"')
+    if indexable:
+        html = html.replace(robots, f'<link rel="canonical" href="{target}">')
     index.write_text(html, encoding="utf-8")
 
 
@@ -46,5 +51,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("site", type=Path)
     parser.add_argument("target")
+    parser.add_argument("--indexable", action="store_true")
     arguments = parser.parse_args()
-    render(arguments.site, arguments.target)
+    render(arguments.site, arguments.target, indexable=arguments.indexable)

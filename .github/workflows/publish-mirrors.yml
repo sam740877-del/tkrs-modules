@@ -25,7 +25,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/public"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/public" --exclude=.github
-          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://oil-service.cv/
+          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://oil-service.cv/ --indexable
+          cp .github/cloudflare-pages-headers "$RUNNER_TEMP/public/_headers"
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_TOKEN }}
