@@ -99,7 +99,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/public"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/public" --exclude=.github
-          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://tkrs-uchet.gitverse.site/ --question-endpoint "$QUESTION_ENDPOINT"
+          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://tkrs-uchet.gitverse.site/ --explicit-index --question-endpoint "$QUESTION_ENDPOINT"
       - name: Update GitVerse repository
         env:
           GITVERSE_SSH_KEY: ${{ secrets.GITVERSE_PAGES_DEPLOY_KEY }}

@@ -9,17 +9,13 @@ permissions: {}
 
 jobs:
   check:
-    name: ${{ matrix.domain }}
+    name: oil-service.cv
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        domain: [oil-service.cv, tkrs-uchet.gitverse.site]
     steps:
       - name: Fetch pages and critical assets over HTTPS
         env:
-          DOMAIN: ${{ matrix.domain }}
+          DOMAIN: oil-service.cv
         run: |
           fetch() {
             path=$1
@@ -45,3 +41,15 @@ jobs:
           fetch /layout.css text/css
           fetch /site.js application/javascript
           fetch /assets/pumpjack.png image/png
+
+  russian-probes:
+    name: Primary and mirror from Russia
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: python3 .github/check-showcase-from-russia.py

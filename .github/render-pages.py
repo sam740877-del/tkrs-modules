@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-def render(site: Path, target: str, *, indexable: bool = False, question_endpoint: str = "") -> None:
+def render(site: Path, target: str, *, indexable: bool = False, question_endpoint: str = "",
+           explicit_index: bool = False) -> None:
     parsed = urlsplit(target)
     if parsed.scheme != "https" or not parsed.hostname or parsed.query or parsed.fragment:
         raise ValueError("The publication must have a base HTTPS URL")
@@ -19,7 +20,7 @@ def render(site: Path, target: str, *, indexable: bool = False, question_endpoin
         if local_download.search(index.read_text(encoding="utf-8")):
             raise ValueError(f"Replace preview downloads with versioned release URLs: {index}")
     for index in pages:
-        render_page(site, index, target, indexable=indexable)
+        render_page(site, index, target, indexable=indexable, explicit_index=explicit_index)
     if question_endpoint:
         parsed_endpoint = urlsplit(question_endpoint)
         if parsed_endpoint.scheme != "https" or not parsed_endpoint.hostname or parsed_endpoint.username or parsed_endpoint.fragment:
@@ -32,7 +33,8 @@ def render(site: Path, target: str, *, indexable: bool = False, question_endpoin
         homepage.write_text(html.replace(marker, f'data-question-endpoint="{escape(question_endpoint)}"'), encoding="utf-8")
 
 
-def render_page(site: Path, index: Path, target: str, *, indexable: bool) -> None:
+def render_page(site: Path, index: Path, target: str, *, indexable: bool,
+                explicit_index: bool) -> None:
     page = "" if index.parent == site else index.parent.relative_to(site).as_posix() + "/"
     html = index.read_text(encoding="utf-8")
     robots = '<meta name="robots" content="noindex">'
@@ -64,10 +66,16 @@ def render_page(site: Path, index: Path, target: str, *, indexable: bool) -> Non
     if (str(width), str(height)) != (tags["image:width"][0], tags["image:height"][0]):
         raise ValueError("The image dimensions must match the Open Graph metadata")
 
-    html = html.replace(f'property="og:url" content="{source_url}"', f'property="og:url" content="{target}{page}"')
+    published_path = page + "index.html" if explicit_index and page else page
+    html = html.replace(f'property="og:url" content="{source_url}"',
+                        f'property="og:url" content="{target}{published_path}"')
     html = html.replace(f'property="og:image" content="{source_image}"', f'property="og:image" content="{target}{image}"')
     if indexable:
         html = html.replace(robots, f'<link rel="canonical" href="{target}{page}">')
+    if explicit_index:
+        # GitVerse resolves the root index but requires filenames in subdirectories.
+        html = re.sub(r'''(\bhref=["'](?:\./|\.\./)(?:elektro|zayavki|bpo|tb)/)(?=[?#"'])''',
+                      r"\g<1>index.html", html)
     index.write_text(html, encoding="utf-8")
 
 
@@ -76,6 +84,8 @@ if __name__ == "__main__":
     parser.add_argument("site", type=Path)
     parser.add_argument("target")
     parser.add_argument("--indexable", action="store_true")
+    parser.add_argument("--explicit-index", action="store_true")
     parser.add_argument("--question-endpoint", default="")
     arguments = parser.parse_args()
-    render(arguments.site, arguments.target, indexable=arguments.indexable, question_endpoint=arguments.question_endpoint)
+    render(arguments.site, arguments.target, indexable=arguments.indexable,
+           question_endpoint=arguments.question_endpoint, explicit_index=arguments.explicit_index)
