@@ -1,0 +1,47 @@
+name: Check public showcase
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: ${{ matrix.domain }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [oil-service.cv, tkrs-uchet.gitverse.site]
+    steps:
+      - name: Fetch pages and critical assets over HTTPS
+        env:
+          DOMAIN: ${{ matrix.domain }}
+        run: |
+          fetch() {
+            path=$1
+            expected_type=$2
+            output="$RUNNER_TEMP/$(basename "${path%/}")"
+            if [ "$path" = / ]; then output="$RUNNER_TEMP/home.html"; fi
+            response=$(curl --fail --silent --show-error \
+              --connect-timeout 8 --max-time 18 --retry 2 --retry-all-errors \
+              --proto '=https' --output "$output" --write-out '%{http_code} %{content_type}' "https://$DOMAIN$path")
+            read -r status actual_type <<< "$response"
+            test "$status" = 200
+            if [ "$expected_type" = application/javascript ] && [[ "$actual_type" = text/javascript* ]]; then
+              expected_type=text/javascript
+            fi
+            case "$actual_type" in
+              "$expected_type"*) test -s "$output" ;;
+              *) printf 'Unexpected MIME for %s: %s\n' "$path" "$actual_type" >&2; return 1 ;;
+            esac
+          }
+          for route in / /elektro/ /zayavki/ /bpo/ /tb/; do
+            fetch "$route" text/html
+          done
+          fetch /layout.css text/css
+          fetch /site.js application/javascript
+          fetch /assets/pumpjack.png image/png

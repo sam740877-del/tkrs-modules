@@ -24,8 +24,8 @@ CONTENT_TYPES = {
 def upload(root, path):
     key = path.relative_to(root).as_posix()
     mime = CONTENT_TYPES.get(path.suffix) or mimetypes.guess_type(path)[0] or "application/octet-stream"
-    token = os.environ["YC_TOKEN"]
-    command = ["yc", "--token", token, "storage", "s3api", "put-object",
+    token = os.environ["YC_IAM_TOKEN"]
+    command = ["yc", "storage", "s3api", "put-object",
                "--bucket", BUCKET, "--key", key, "--body", str(path), "--content-type", mime]
     try:
         response = subprocess.run(command, capture_output=True, text=True, timeout=60)
@@ -40,6 +40,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     root = parser.parse_args().root.resolve()
+    if not os.environ.get("YC_IAM_TOKEN"):
+        parser.error("The federated IAM token is missing")
     home = root / "index.html"
     files = sorted(path for path in root.rglob("*") if path.is_file())
     if home not in files or not (root / "layout.css").is_file():

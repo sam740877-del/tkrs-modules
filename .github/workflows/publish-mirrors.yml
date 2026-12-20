@@ -55,7 +55,7 @@ jobs:
             --data-urlencode 'subject_token_type=urn:ietf:params:oauth:token-type:id_token' \
             https://auth.yandex.cloud/oauth/token | jq -er .access_token)
           echo "::add-mask::$yc_token"
-          export YC_TOKEN="$yc_token"
+          export YC_IAM_TOKEN="$yc_token"
           python3 .github/publish-yandex.py "$RUNNER_TEMP/public"
 
   cloudflare:
