@@ -8,6 +8,7 @@
       choice.setAttribute('aria-pressed', String(choice.dataset.colorTheme === theme));
     }
     for (const link of document.querySelectorAll('[data-screen], [data-enlarge]')) {
+      if (link.closest('#max-demo')) continue;
       const shot = link.getAttribute('href').replace(/-(light|dark)\.webp(?=\?|$)/, '-' + theme + '.webp');
       link.setAttribute('href', shot);
       const image = link.querySelector('img');
@@ -20,6 +21,7 @@
       else target.searchParams.delete('theme');
       link.href = target.href;
     }
+    document.dispatchEvent(new Event('demo-theme'));
   }
 
   for (const choice of choices) {

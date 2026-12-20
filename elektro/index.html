@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Учёт электрооборудования и поверок для бригад КРС и ПРС</title>
+  <title>Учёт электрооборудования и контроль поверок КРС и ПРС</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Как найти прибор в бригаде, проверить срок поверки и провести замену через MAX. Программа для энергослужбы, демоверсия на 60 дней и руководство пользователя.">
+  <meta name="description" content="Журнал учёта электрооборудования и сроков поверки. На примере бригады КРС-7 показаны предупреждение, подбор замены со склада и подтверждение в MAX. Демо для Windows.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Учёт электрооборудования и поверок для бригад КРС и ПРС">
-  <meta property="og:description" content="Как найти прибор в бригаде, проверить срок поверки и провести замену через MAX. Программа для энергослужбы, демоверсия на 60 дней и руководство пользователя.">
+  <meta property="og:title" content="Учёт электрооборудования и контроль поверок КРС и ПРС">
+  <meta property="og:description" content="Журнал учёта электрооборудования и сроков поверки. На примере бригады КРС-7 показаны предупреждение, подбор замены со склада и подтверждение в MAX. Демо для Windows.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://sam740877-del.github.io/tkrs-modules/elektro/">
   <meta property="og:image" content="https://sam740877-del.github.io/tkrs-modules/assets/pumpjack.png">
@@ -56,14 +56,14 @@
           <div class="demo-panel" id="demo" tabindex="-1">
             <strong>60 дней бесплатно · до 300 записей в реестре</strong>
             <div class="demo-actions">
-              <a class="button" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-20/KrsElectro_Demo_60d_300_Setup.exe" data-metrika-goal="download_elektro_exe" aria-label="Скачать демоверсию модуля учёта электрооборудования для Windows">Скачать демоверсию</a>
-              <a class="text-link demo-guide" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-20/KrsElectro_User_Guide.pdf" data-metrika-goal="open_elektro_pdf">Руководство · PDF</a>
+              <a class="button" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-21/KrsElectro_Demo_60d_300_Setup.exe" data-metrika-goal="download_elektro_exe" aria-label="Скачать демоверсию модуля учёта электрооборудования для Windows">Скачать демоверсию</a>
+              <a class="text-link demo-guide" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-21/KrsElectro_User_Guide.pdf" data-metrika-goal="open_elektro_pdf">Руководство · PDF</a>
             </div>
-            <p class="demo-file-meta">Версия 1.6.8 · Windows 10/11 x64. Для первой активации нужны интернет, название организации и один контакт.</p>
+            <p class="demo-file-meta">Версия 1.6.9 · Windows 10/11 x64. Для первой активации нужны интернет, название организации и один контакт.</p>
             <div class="demo-actions demo-it-links" aria-label="Файлы для ИТ-службы">
-              <a class="text-link" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-20/TKRS_IT_Guide.pdf">Памятка для ИТ · PDF</a>
-              <a class="text-link" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-20/TKRS_Release_Verification.pdf">Протокол проверки · PDF</a>
-              <a class="text-link" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-20/SHA256SUMS.txt">SHA-256</a>
+              <a class="text-link" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-21/TKRS_IT_Guide.pdf">Памятка для ИТ · PDF</a>
+              <a class="text-link" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-21/TKRS_Release_Verification.pdf">Протокол проверки · PDF</a>
+              <a class="text-link" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-21/SHA256SUMS.txt">SHA-256</a>
             </div>
           </div>
           <a class="text-link" href="../?scenario=elektro#max" data-theme-link data-metrika-goal="max_examples">Попробовать сценарий в MAX на сайте</a>
@@ -78,8 +78,19 @@
     </section>
     <section class="shell section-space" id="guide" aria-labelledby="guide-title">
       <div class="section-heading">
-        <h2 id="guide-title">Как заменить газоанализатор</h2>
-        <p>Разберём замену в КРС-7. В бригаде стоит ДЕМО-014, со склада берут ДЕМО-028. Номера в вашей демобазе могут отличаться.</p>
+        <h2 id="guide-title">Как КРС-7 меняет прибор до окончания поверки</h2>
+        <p>Главный энергетик заранее получает предупреждение о газоанализаторе, который ещё в работе. Есть время проверить склад и подготовить исправный прибор, чтобы бригада продолжила работу.</p>
+      </div>
+      <div id="verification-log">
+        <dl class="work-examples" aria-label="Пример из журнала поверок бригады КРС-7">
+          <div><dt>Предупреждение · ДЕМО-014</dt><dd>Газоанализатор работает в КРС-7. В этом примере до окончания поверки — 7 дней.</dd></div>
+          <div><dt>Замена со склада · ДЕМО-028</dt><dd>Газоанализатор того же типа. Исправен, поверка действует. Его можно выдать в бригаду.</dd></div>
+          <div><dt>После подтверждения</dt><dd>За КРС-7 числится ДЕМО-028. ДЕМО-014 возвращён на склад для отправки на поверку.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button" href="https://github.com/sam740877-del/tkrs-modules/releases/download/demo-2026-12-21/KrsElectro_Demo_60d_300_Setup.exe" data-metrika-goal="download_elektro_exe" aria-label="Скачать демоверсию модуля учёта электрооборудования для Windows">Скачать демоверсию</a>
+          <span class="demo-file-meta">Windows · 60 дней бесплатно · до 300 записей</span>
+        </div>
       </div>
       <article class="module-row">
         <div class="module-copy">
@@ -162,19 +173,6 @@
           <figcaption><span>Документы по единицам оборудования</span><a data-enlarge href="../assets/prototype/docs-explorer-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
         </figure>
       </article>
-    </section>
-    <section class="shell section-space" id="verification-log" aria-labelledby="verification-log-title">
-      <div class="section-heading">
-        <h2 id="verification-log-title">Журнал учёта электрооборудования и график поверок</h2>
-        <p>Для энергослужбы ТКРС важны место работы прибора, дата следующей поверки и доступная замена. Такой журнал помогает сначала подготовить исправный прибор со склада, а затем провести замену в бригаде.</p>
-      </div>
-      <dl class="work-examples" aria-label="Примеры записей в графике поверок">
-        <div><dt>Газоанализатор · ДЕМО-014</dt><dd>КРС-7, в работе. До поверки 7 дней. Подготовить замену со склада.</dd></div>
-        <div><dt>Газоанализатор · ДЕМО-028</dt><dd>Склад, исправен. Поверка действует. Подходит для плановой замены.</dd></div>
-        <div><dt>Датчик давления · ДЕМО-078</dt><dd>На поверке. После возврата прикрепить документ и указать новую дату.</dd></div>
-      </dl>
-      <p>В демоверсии можно найти прибор по номеру, открыть его документы и посмотреть сроки в разделе «Поверки».</p>
-      <a class="text-link" href="#demo" data-metrika-goal="demo_elektro">Перейти к демоверсии и руководству</a>
     </section>
     <section class="field section-space" id="start" aria-labelledby="start-title">
       <div class="shell">

@@ -41,7 +41,8 @@
       },
     },
   };
-  const requestedScenario = new URLSearchParams(location.search).get("scenario");
+  const fixedScenario = root.dataset.fixedScenario;
+  const requestedScenario = fixedScenario || new URLSearchParams(location.search).get("scenario");
   let scenarioKey = requestedScenario === "elektro" ? "elektro" : "requests";
   let scenario = scenarios[scenarioKey];
   let stage = "draft";
@@ -71,7 +72,7 @@
   const choices = node("div", "choices");
   choices.setAttribute("role", "group");
   choices.setAttribute("aria-label", "Рабочий сценарий");
-  for (const [key, item] of Object.entries(scenarios)) {
+  for (const [key, item] of Object.entries(fixedScenario ? {} : scenarios)) {
     const choice = button(item.name, () => {
       if (scenarioKey === key) return;
       scenarioKey = key;
@@ -105,8 +106,11 @@
   const live = node("div", "sr");
   live.setAttribute("role", "status");
   live.setAttribute("aria-atomic", "true");
+  const progress = document.getElementById("request-progress");
+  const requestSteps = { draft: 0, work: 1, check: 2, reason: 2, retry: 1, closed: 3, manager: 3 };
   content.append(phoneFigure, desktop);
-  root.replaceChildren(choices, top, content, live);
+  root.replaceChildren(top, content, live);
+  if (!fixedScenario) root.prepend(choices);
 
   function message(type, text) {
     const row = node("div", type);
@@ -162,6 +166,13 @@
     }
     root.dispatchEvent(new CustomEvent("demo-step", { bubbles: true, detail: { scenario: scenarioKey, stage, returns } }));
     content.hidden = stage === "off";
+    if (progress) {
+      progress.hidden = content.hidden;
+      for (const [index, item] of Array.from(progress.children).entries()) {
+        if (index === requestSteps[stage]) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
+      }
+    }
     actions.replaceChildren();
     tools.replaceChildren();
     if (content.hidden) {
