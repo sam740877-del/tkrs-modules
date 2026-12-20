@@ -72,8 +72,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/public"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/public" --exclude=.github
-          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://oil-service.cv/ --indexable --question-endpoint "$QUESTION_ENDPOINT"
-          cp .github/cloudflare-pages-headers "$RUNNER_TEMP/public/_headers"
+          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://oil-service.cv/ --indexable --question-endpoint "$QUESTION_ENDPOINT" --pages-headers .github/cloudflare-pages-headers
           cp .github/cloudflare-sitemap.xml "$RUNNER_TEMP/public/sitemap.xml"
           printf '\nSitemap: https://oil-service.cv/sitemap.xml\n' >> "$RUNNER_TEMP/public/robots.txt"
       - name: Deploy to Cloudflare Pages

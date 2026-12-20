@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 
 def render(site: Path, target: str, *, indexable: bool = False, question_endpoint: str = "",
-           explicit_index: bool = False) -> None:
+           explicit_index: bool = False, pages_headers: Path | None = None) -> None:
     parsed = urlsplit(target)
     if parsed.scheme != "https" or not parsed.hostname or parsed.query or parsed.fragment:
         raise ValueError("The publication must have a base HTTPS URL")
@@ -19,12 +19,40 @@ def render(site: Path, target: str, *, indexable: bool = False, question_endpoin
     for index in pages:
         if local_download.search(index.read_text(encoding="utf-8")):
             raise ValueError(f"Replace preview downloads with versioned release URLs: {index}")
-    for index in pages:
-        render_page(site, index, target, indexable=indexable, explicit_index=explicit_index)
+    endpoint_origin = ""
     if question_endpoint:
         parsed_endpoint = urlsplit(question_endpoint)
-        if parsed_endpoint.scheme != "https" or not parsed_endpoint.hostname or parsed_endpoint.username or parsed_endpoint.fragment:
+        if (parsed_endpoint.scheme != "https" or parsed_endpoint.username or parsed_endpoint.fragment
+                or not re.fullmatch(r"[a-zA-Z0-9.-]+(?::[0-9]+)?", parsed_endpoint.netloc)):
             raise ValueError("The question endpoint must be an HTTPS URL")
+        endpoint_origin = f"https://{parsed_endpoint.netloc}"
+    policy = "; ".join((
+        "default-src 'none'",
+        "script-src 'self' https://mc.yandex.ru https://yastatic.net",
+        "style-src 'self'",
+        "img-src 'self' data: https://mc.yandex.ru",
+        "font-src 'self'",
+        "connect-src 'self' https://mc.yandex.ru wss://mc.yandex.ru" + (
+            f" {endpoint_origin}" if endpoint_origin else ""),
+        "base-uri 'none'",
+        "form-action 'none'",
+    ))
+    for index in pages:
+        render_page(site, index, target, indexable=indexable, explicit_index=explicit_index)
+        if pages_headers is None:
+            # Object Storage and GitVerse serve the HTML directly.
+            html = index.read_text(encoding="utf-8")
+            meta = (f'\n  <meta http-equiv="Content-Security-Policy" content="{escape(policy)}">'
+                    '\n  <meta name="referrer" content="strict-origin-when-cross-origin">')
+            charset = '  <meta charset="utf-8">'
+            if html.count(charset) != 1:
+                raise ValueError(f"Expected one UTF-8 declaration before the page assets: {index}")
+            index.write_text(html.replace(charset, charset + meta, 1), encoding="utf-8")
+    if pages_headers is not None:
+        security_headers = pages_headers.read_text(encoding="utf-8").replace(
+            "@CONTENT_SECURITY_POLICY@", policy + "; frame-ancestors 'none'")
+        (site / "_headers").write_text(security_headers, encoding="utf-8")
+    if question_endpoint:
         homepage = site / "index.html"
         html = homepage.read_text(encoding="utf-8")
         marker = 'data-question-endpoint=""'
@@ -86,6 +114,8 @@ if __name__ == "__main__":
     parser.add_argument("--indexable", action="store_true")
     parser.add_argument("--explicit-index", action="store_true")
     parser.add_argument("--question-endpoint", default="")
+    parser.add_argument("--pages-headers", type=Path)
     arguments = parser.parse_args()
     render(arguments.site, arguments.target, indexable=arguments.indexable,
-           question_endpoint=arguments.question_endpoint, explicit_index=arguments.explicit_index)
+           question_endpoint=arguments.question_endpoint, explicit_index=arguments.explicit_index,
+           pages_headers=arguments.pages_headers)

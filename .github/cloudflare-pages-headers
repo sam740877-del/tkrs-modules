@@ -1,3 +1,11 @@
+/*
+  Content-Security-Policy: @CONTENT_SECURITY_POLICY@
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 https://oil-service.pages.dev/*
   X-Robots-Tag: noindex
 
