@@ -91,6 +91,10 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 section, article { scroll-margin-top: 20px; }
+.work-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 0 0 20px; }
+.work-examples > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.work-examples dt { font-weight: 700; }
+.work-examples dd { margin: 6px 0 0; }
 .shell { width: min(100%, 1540px); margin-inline: auto; padding-inline: var(--pad); }
 .section-space { padding-block: var(--section-pad); }
 .skip-link { position: fixed; top: 12px; left: 12px; padding: 10px 16px; clip-path: inset(50%); z-index: 4; background: var(--bar); }
