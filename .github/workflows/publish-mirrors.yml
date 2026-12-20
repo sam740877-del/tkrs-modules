@@ -13,6 +13,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  yandex:
+    name: Publish to Yandex Object Storage
+    if: github.repository == 'sam740877-del/tkrs-modules' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Prepare public site
+        env:
+          QUESTION_ENDPOINT: ${{ vars.QUESTION_ENDPOINT }}
+        run: |
+          test -n "$QUESTION_ENDPOINT"
+          mkdir -p "$RUNNER_TEMP/public"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/public" --exclude=.github --exclude=.nojekyll
+          python3 .github/render-pages.py "$RUNNER_TEMP/public" https://oil-service.cv/ --indexable --question-endpoint "$QUESTION_ENDPOINT"
+          cp .github/cloudflare-sitemap.xml "$RUNNER_TEMP/public/sitemap.xml"
+          printf '\nSitemap: https://oil-service.cv/sitemap.xml\n' >> "$RUNNER_TEMP/public/robots.txt"
+      - name: Install Yandex Cloud CLI
+        run: |
+          curl --fail --silent --show-error --location https://storage.yandexcloud.net/yandexcloud-yc/install.sh -o "$RUNNER_TEMP/install-yc.sh"
+          bash "$RUNNER_TEMP/install-yc.sh" -i "$RUNNER_TEMP/yandex-cloud" -n
+          printf '%s\n' "$RUNNER_TEMP/yandex-cloud/bin" >> "$GITHUB_PATH"
+      - name: Publish with a federated token
+        env:
+          YC_DEPLOY_SERVICE_ACCOUNT: aje9fqc2bb3q6ij2lb1j
+        run: |
+          oidc_token=$(curl --fail --silent --show-error \
+            --header "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fgithub.com%2Fsam740877-del" | jq -er .value)
+          echo "::add-mask::$oidc_token"
+          yc_token=$(curl --fail --silent --show-error \
+            --data-urlencode 'grant_type=urn:ietf:params:oauth:grant-type:token-exchange' \
+            --data-urlencode 'requested_token_type=urn:ietf:params:oauth:token-type:access_token' \
+            --data-urlencode "audience=$YC_DEPLOY_SERVICE_ACCOUNT" \
+            --data-urlencode "subject_token=$oidc_token" \
+            --data-urlencode 'subject_token_type=urn:ietf:params:oauth:token-type:id_token' \
+            https://auth.yandex.cloud/oauth/token | jq -er .access_token)
+          echo "::add-mask::$yc_token"
+          export YC_TOKEN="$yc_token"
+          python3 .github/publish-yandex.py "$RUNNER_TEMP/public"
+
   cloudflare:
     name: Publish to Cloudflare Pages
     runs-on: ubuntu-latest
