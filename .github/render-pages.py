@@ -8,6 +8,17 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
+# Regional endpoints used by the same Yandex Metrika counter.
+METRIKA_HOSTS = tuple(
+    f"mc.yandex.{suffix}" for suffix in (
+        "ru", "az", "by", "co.il", "com", "com.am", "com.ge", "com.tr",
+        "ee", "fr", "kg", "kz", "lt", "lv", "md", "tj", "tm", "uz",
+    )
+)
+METRIKA_HTTPS = " ".join(f"https://{host}" for host in METRIKA_HOSTS)
+METRIKA_WEBSOCKET = " ".join(f"wss://{host}" for host in METRIKA_HOSTS)
+
+
 def render(site: Path, target: str, *, indexable: bool = False, question_endpoint: str = "",
            explicit_index: bool = False, pages_headers: Path | None = None) -> None:
     parsed = urlsplit(target)
@@ -30,9 +41,10 @@ def render(site: Path, target: str, *, indexable: bool = False, question_endpoin
         "default-src 'none'",
         "script-src 'self' https://mc.yandex.ru https://yastatic.net",
         "style-src 'self'",
-        "img-src 'self' data: https://mc.yandex.ru",
+        f"img-src 'self' data: {METRIKA_HTTPS}",
         "font-src 'self'",
-        "connect-src 'self' https://mc.yandex.ru wss://mc.yandex.ru" + (
+        f"frame-src {METRIKA_HTTPS}",
+        f"connect-src 'self' {METRIKA_HTTPS} {METRIKA_WEBSOCKET}" + (
             f" {endpoint_origin}" if endpoint_origin else ""),
         "base-uri 'none'",
         "form-action 'none'",
@@ -51,6 +63,8 @@ def render(site: Path, target: str, *, indexable: bool = False, question_endpoin
     if pages_headers is not None:
         security_headers = pages_headers.read_text(encoding="utf-8").replace(
             "@CONTENT_SECURITY_POLICY@", policy + "; frame-ancestors 'none'")
+        if any(len(line) > 2000 for line in security_headers.splitlines()):
+            raise ValueError("A Cloudflare Pages header rule exceeds 2000 characters")
         (site / "_headers").write_text(security_headers, encoding="utf-8")
     if question_endpoint:
         homepage = site / "index.html"
