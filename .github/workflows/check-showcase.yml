@@ -9,13 +9,21 @@ permissions: {}
 
 jobs:
   check:
-    name: oil-service.cv
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: oil-service.cv
+            base_url: https://oil-service.cv
+          - name: GitHub Pages reserve
+            base_url: https://sam740877-del.github.io/tkrs-modules
     steps:
       - name: Fetch pages and critical assets over HTTPS
         env:
-          DOMAIN: oil-service.cv
+          BASE_URL: ${{ matrix.base_url }}
         run: |
           fetch() {
             path=$1
@@ -24,7 +32,7 @@ jobs:
             if [ "$path" = / ]; then output="$RUNNER_TEMP/home.html"; fi
             response=$(curl --fail --silent --show-error \
               --connect-timeout 8 --max-time 18 --retry 2 --retry-all-errors \
-              --proto '=https' --output "$output" --write-out '%{http_code} %{content_type}' "https://$DOMAIN$path")
+              --proto '=https' --output "$output" --write-out '%{http_code} %{content_type}' "$BASE_URL$path")
             read -r status actual_type <<< "$response"
             test "$status" = 200
             if [ "$expected_type" = application/javascript ] && [[ "$actual_type" = text/javascript* ]]; then
