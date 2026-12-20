@@ -5,21 +5,21 @@ const frameInfo = {
   registry: ['Реестр электрооборудования', 'Реестр электрооборудования со сроками поверок и размещением приборов по бригадам', 1920, 1080],
   verifications: ['Ближайшие и просроченные поверки', 'Список приборов с ближайшими и просроченными поверками', 1920, 1080],
   stock: ['Склад · Что можно выдать взамен', 'Склад, остатки и готовые к выдаче приборы', 1920, 1080],
-  replacement: ['Замена в бригаде', 'Форма плановой замены прибора в бригаде', 1012, 692],
+  replacement: ['Замена в бригаде', 'Форма плановой замены прибора в бригаде', 802, 692],
   requests: ['Очередь заявок на тестовых данных', 'Очередь заявок со службой, бригадой, сроком и статусом', 1920, 1080],
   queue: ['Заявка из MAX в очереди службы', 'Заявка на замену двух светильников после подачи через MAX', 1920, 1080],
   history: ['Та же заявка после приёмки', 'Заявка на замену двух светильников в истории после приёмки через MAX', 1920, 1080],
   statistics: ['Статистика по службам', 'Отчёт о сроках исполнения и заявках технических служб', 1920, 1080],
-  'docs-card': ['Паспорт, сертификат поверки и акт у прибора ДЕМО-028', 'Реальная вкладка «Документы» у газоанализатора ДЕМО-028 с тремя учебными PDF', 1152, 730],
-  'docs-explorer': ['Проводник документов · паспорта есть у семи из восьми газоанализаторов', 'В модуле учёта электрооборудования слева показаны типы оборудования и документов, справа семь заполненных листов и один пустой', 1440, 912],
-  'docs-pdf': ['Обложка паспорта «Микросенс М3» из демобазы в PDF-просмотрщике', 'Обложка паспорта газоанализатора «Микросенс М3» с водяным знаком «ДЕМО» и кнопкой печати в PDF-просмотрщике', 1152, 730],
-  'docs-missing': ['У прибора ДЕМО-014 нет копии сертификата поверки', 'Реальная сводка прибора ДЕМО-014. У паспорта статус «есть», у сертификата поверки красным отмечено «нет»', 1152, 730],
+  'docs-card': ['Паспорт, сертификат поверки и акт у газоанализатора DEMO-0013', 'Вкладка «Документы» у газоанализатора DEMO-0013 с тремя учебными PDF', 1152, 730],
+  'docs-explorer': ['Проводник документов · сертификаты поверки есть у девяти из десяти газоанализаторов', 'Проводник с копиями сертификатов и отметкой об отсутствующей копии', 1440, 912],
+  'docs-pdf': ['Обложка паспорта газоанализатора «Микросенс М3 (PID)» · DEMO-0013', 'Обезличенная обложка паспорта «Микросенс М3 (PID)» с отметкой «ДЕМО»', 1152, 730],
+  'docs-missing': ['У газоанализатора DEMO-0023 нет копии сертификата поверки', 'Карточка газоанализатора DEMO-0023 с отметкой об отсутствующей копии сертификата', 1152, 730],
 };
 
 function renderFrame(figure) {
   const key = figure.dataset.frame;
   const [caption, alternative, width, height] = frameInfo[key];
-  const source = `./assets/prototype/${key}-${document.documentElement.dataset.theme}.webp`;
+  const source = `./assets/prototype/${key}-${document.documentElement.dataset.theme}.webp?v=${screenRevision}`;
   const link = figure.querySelector('[data-screen]');
   const image = link.querySelector('img');
   const label = figure.querySelector('[data-frame-label]');
@@ -33,6 +33,8 @@ function renderFrame(figure) {
   image.src = source;
 
   if (label && label.textContent !== caption) label.textContent = caption;
+  const samplePdf = figure.querySelector('[data-doc-sample]');
+  if (samplePdf) samplePdf.hidden = key !== 'docs-pdf';
 }
 
 function useTheme() {
@@ -43,6 +45,13 @@ function useTheme() {
     button.setAttribute('aria-pressed', String(button.dataset.colorTheme === theme));
   }
   for (const figure of themedFrames) renderFrame(figure);
+  for (const link of document.querySelectorAll('[data-module-page]')) {
+    const target = new URL(link.href);
+    target.searchParams.set('v', screenRevision);
+    if (theme === 'dark') target.searchParams.set('theme', theme);
+    else target.searchParams.delete('theme');
+    link.href = target.href;
+  }
   document.dispatchEvent(new Event('demo-theme'));
 }
 
@@ -84,7 +93,7 @@ const desktopOutcome = desktopProof.querySelector('[data-desktop-outcome]');
 
 const desktopRuns = {
   requests: {
-    draft: ['sync-request-draft', 'До подачи очередь энергослужбы пуста. Заявка появится здесь сразу после отправки из MAX.'],
+    draft: ['sync-request-draft', 'До подачи очередь энергослужбы пуста. После синхронизации с ПК здесь появится заявка из MAX.'],
     work: ['role-service-active', 'Заявка №1 от КРС-7 уже в очереди энергослужбы. Видно, что нужно сделать и до какого срока.'],
     check: ['sync-request-check-direct', 'Служба отметила выполнение. В очереди видно, что заявка №1 ждёт приёмки мастером.'],
     reason: ['sync-request-check-direct', 'Пока мастер проверяет причину возврата, заявка №1 остаётся на приёмке.'],
@@ -97,10 +106,10 @@ const desktopRuns = {
   },
   elektro: {
     draft: ['sync-electro-draft', 'В реестре у КРС-7 числится ДЕМО-014. По дате поверки видно, какой прибор пора заменить.'],
-    review: ['sync-electro-review', 'Замена ДЕМО-014 на ДЕМО-028 появилась во входящих. Начальник сверяет оба номера перед подтверждением.'],
+    review: ['sync-electro-review', 'Замена ДЕМО-014 на ДЕМО-028 появилась во входящих. Главный энергетик сверяет оба номера перед подтверждением.'],
     dispute: ['sync-electro-review', 'До отправки причины замена ДЕМО-014 на ДЕМО-028 остаётся во входящих и ждёт решения.'],
     approved: ['sync-electro-approved', 'У КРС-7 теперь числится ДЕМО-028. Реестр обновился после подтверждения из MAX.'],
-    disputed: ['sync-electro-disputed', 'Причина оспаривания сохранена рядом с ДЕМО-014. Пока начальник разбирается, прибор в учёте бригады остаётся прежним.'],
+    disputed: ['sync-electro-disputed', 'Причина оспаривания сохранена рядом с ДЕМО-014. Пока главный энергетик разбирается, прибор в учёте бригады остаётся прежним.'],
   },
 };
 
@@ -126,7 +135,7 @@ function renderDesktopProof() {
   const { scenario, stage, returns } = currentStep;
   const branch = returns ? { check: 'checkAgain', closed: 'closedAfterReturn', manager: 'managerAfterReturn' } : {};
   const [file, caption] = desktopRuns[scenario][branch[stage] ?? stage];
-  const url = `./assets/prototype/${file}-${document.documentElement.dataset.theme}.webp`;
+  const url = `./assets/prototype/${file}-${document.documentElement.dataset.theme}.webp?v=${screenRevision}`;
   desktopLink.href = url;
   desktopLink.dataset.caption = caption;
   desktopZoom.href = url;
@@ -150,7 +159,7 @@ function renderMaxProof() {
   const app = currentStep.scenario === 'requests' ? 'request' : 'electro';
   mobileCrop.style.aspectRatio = `1080 / ${height}`;
   mobileImage.height = height;
-  mobileImage.src = `./assets/prototype/sync-max-${app}-${currentStep.stage}-${theme}.webp`;
+  mobileImage.src = `./assets/prototype/sync-max-${app}-${currentStep.stage}-${theme}.webp?v=${screenRevision}`;
   mobileImage.alt = caption;
   mobileNote.textContent = caption;
 }

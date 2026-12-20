@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Найдите единицу по серийному или инвентарному номеру. Проверьте, где она числится, в каком состоянии и когда нужна поверка или дефектоскопия.">
+  <title>Модуль учёта БПО для ТКРС</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Модуль учёта БПО для ТКРС">
+  <meta property="og:description" content="Найдите единицу по серийному или инвентарному номеру. Проверьте, где она числится, в каком состоянии и когда нужна поверка или дефектоскопия.">
+  <meta property="og:url" content="https://sam740877-del.github.io/tkrs-modules/bpo/">
+  <meta property="og:image" content="https://sam740877-del.github.io/tkrs-modules/assets/pumpjack.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="570">
+  <meta property="og:image:height" content="538">
+  <link rel="icon" type="image/png" href="../assets/pumpjack.png">
+  <link rel="stylesheet" href="../layout.css?v=oilfield-adaptation-20261220">
+  <link rel="stylesheet" href="../implementation-tour.css?v=oilfield-adaptation-20261220">
+  <script defer src="../site.js?v=oilfield-adaptation-20261220"></script>
+  <script defer src="../module-page.js?v=oilfield-adaptation-20261220"></script>
+  <script defer src="../implementation-tour.js?v=oilfield-adaptation-20261220"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="masthead" id="top">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../" data-theme-link aria-label="Модули ТКРС, главная">
+        <img class="brand-icon" src="../assets/pumpjack.png" width="30" height="30" alt="">
+        <span class="brand-sign" aria-hidden="true"></span><span>Модули ТКРС</span>
+      </a>
+      <nav aria-label="Разделы страницы">
+        <a href="../#implementation" data-theme-link>Все модули</a>
+        <a href="#scenario">Пример работы</a>
+      </nav>
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="Цветовая тема" hidden>
+          <button type="button" data-color-theme="light" aria-pressed="true">Светлая</button>
+          <button type="button" data-color-theme="dark" aria-pressed="false">Тёмная</button>
+        </div>
+        <a class="header-contact" href="../?module=БПО#contact-options" data-theme-link>Обсудить внедрение</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero implementation-hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="scope">Модуль учёта БПО · внедрение под ваш участок</p>
+          <h1 id="hero-title">Дорогое оборудование БПО под контролем</h1>
+          <p>Найдите единицу по серийному или инвентарному номеру. Проверьте, где она числится, в каком состоянии и когда нужна поверка или дефектоскопия.</p>
+          <p>Ответственный заранее видит, какое оборудование в бригаде нужно заменить. Это снижает риск остановки работ из-за просроченной проверки, отсутствия документа или потери инвентаря.</p>
+          <div class="actions">
+            <a class="button" href="#scenario">Попробовать сценарий</a>
+            <a class="text-link" href="../?module=БПО#contact-options" data-theme-link>Запросить демоверсию</a>
+          </div>
+        </div>
+        <aside class="impl-preview" aria-labelledby="preview-title">
+          <p class="scope">Предупреждение · учебный пример на 20 декабря 2026</p>
+          <h2 id="preview-title">Элеватор ЭТА-50 · ЭЛ-2207</h2>
+          <p>Дефектоскопия через 6 дней. Элеватор сейчас используется в бригаде. До срока нужно подобрать замену.</p>
+          <dl>
+            <div><dt>Размещение</dt><dd>КРС-1 · в работе</dd></div>
+              <div><dt>Замена</dt><dd>ЭЛ-2208 · исправен, склад БПО</dd></div>
+              <div><dt>Ответственный</dt><dd>Мастер БПО</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+    <section class="shell section-space" id="scenario" aria-labelledby="scenario-title">
+      <div class="section-heading">
+        <h2 id="scenario-title">Найдите оборудование и подготовьте замену</h2>
+        <p>Пройдите путь от предупреждения до отправки на проверку. Затем откройте карточку вагона и его техпаспорт.</p>
+      </div>
+      <div class="process-window" data-module-tour>
+        <div class="process-bar">
+          <img src="../assets/pumpjack.png" width="24" height="24" alt="">
+          <strong>Модуль учёта БПО</strong>
+          <small>Симуляция интерфейса · тестовые данные</small>
+        </div>
+        <div class="process-body">
+          <div class="process-nav" role="group" aria-label="Этапы сценария">
+            <button class="process-step" type="button" data-tour-target="when" aria-controls="when" aria-pressed="true">Срок и место</button>
+            <button class="process-step" type="button" data-tour-target="reserve" aria-controls="reserve" aria-pressed="false">Замена со склада</button>
+            <button class="process-step" type="button" data-tour-target="sent" aria-controls="sent" aria-pressed="false">Отправка на проверку</button>
+            <button class="process-step" type="button" data-tour-target="wagon" aria-controls="wagon" aria-pressed="false">Документы на вагон</button>
+          </div>
+          <section class="process-stage" id="when" aria-labelledby="when-title">
+            <h3 id="when-title" tabindex="-1">У действующей бригады подходит срок дефектоскопии</h3>
+            <p>По номеру ЭЛ-2207 сразу видно, где элеватор и откуда он пришёл. Срок предупреждения задаётся при внедрении.</p>
+            <dl class="process-facts">
+              <div><dt>Элеватор</dt><dd>ЭЛ-2207</dd></div>
+              <div><dt>Размещение</dt><dd>КРС-1 · в работе</dd></div>
+              <div><dt>Дефектоскопия</dt><dd>До 26.12.2026 · 6 дней</dd></div>
+            </dl>
+            <details class="process-details"><summary>История перемещений</summary><div><ul class="process-log"><li>3 декабря · склад БПО → КРС-7</li><li>18 декабря · КРС-7 → КРС-1</li></ul></div></details>
+            <div class="actions"><button class="button button-outline" type="button" data-tour-target="reserve">Проверить резерв <span aria-hidden="true">→</span></button></div>
+          </section>
+          <section class="process-stage" id="reserve" hidden aria-labelledby="reserve-title">
+            <h3 id="reserve-title" tabindex="-1">Подберите исправный элеватор</h3>
+            <p>У ЭЛ-2208 есть действующий акт дефектоскопии. Второй складской элеватор неисправен, поэтому для замены выбираем ЭЛ-2208.</p>
+            <dl class="process-facts">
+              <div><dt>ЭЛ-2208</dt><dd>Склад БПО · исправен</dd></div>
+              <div><dt>Дефектоскопия ЭЛ-2208</dt><dd>До 04.02.2027</dd></div>
+              <div><dt>ЭЛ-2211</dt><dd>Склад БПО · неисправен</dd></div>
+            </dl>
+            <details class="process-details"><summary>Открыть учебную карточку акта</summary><div>Акт дефектоскопии ЭЛ-2208. Срок действия до 4 февраля 2027. Данные вымышлены.</div></details>
+            <div class="actions"><button class="button button-outline" type="button" data-tour-target="sent">Оформить учебную замену <span aria-hidden="true">→</span></button></div>
+          </section>
+          <section class="process-stage" id="sent" hidden aria-labelledby="sent-title">
+            <h3 id="sent-title" tabindex="-1">Замена отражена в реестре</h3>
+            <p>Склад выдал исправный ЭЛ-2208 в КРС-1. Старый ЭЛ-2207 снят с работы и передан на дефектоскопию. В истории видно, когда и куда ушла каждая единица.</p>
+            <dl class="process-facts">
+              <div><dt>ЭЛ-2208</dt><dd>КРС-1 · в работе</dd></div>
+              <div><dt>ЭЛ-2207</dt><dd>Передан на дефектоскопию</dd></div>
+              <div><dt>Контроль</dt><dd>Возврат и новый акт</dd></div>
+            </dl>
+            <div class="actions"><button class="button button-outline" type="button" data-tour-target="wagon">Посмотреть документ на вагон <span aria-hidden="true">→</span></button></div>
+          </section>
+          <section class="process-stage" id="wagon" hidden aria-labelledby="wagon-title">
+            <h3 id="wagon-title" tabindex="-1">Техпаспорт хранится в карточке вагона</h3>
+            <p>Вагон учитывается по инвентарному номеру. В БПО хранятся паспорт и технические документы. Пропуск на объект можно посмотреть в примере ТБ.</p>
+            <dl class="process-facts">
+              <div><dt>Вагон-сушилка</dt><dd>ВГ-014</dd></div>
+              <div><dt>Где находится</dt><dd>КРС-1</dd></div>
+              <div><dt>Состояние</dt><dd>Исправен</dd></div>
+            </dl>
+            <details class="process-details"><summary>Открыть учебный техпаспорт</summary><div>ВГ-014 · вагон-сушилка. Копия паспорта прикреплена к номерной карточке. Данные вымышлены.</div></details>
+          </section>
+        </div>
+      </div>
+      <a class="text-link" href="../tb/?stage=vehicles#scenario" data-theme-link>Как в ТБ контролируют пропуск вагона →</a>
+      <div class="impl-benefits">
+        <section><h3>Номерной учёт</h3><p>Видно, где находится каждая единица, кто принял её и в каком состоянии она вернулась.</p></section>
+        <section><h3>Контроль срока в работе</h3><p>Подготовьте замену и отправку на поверку или дефектоскопию до проверки заказчика.</p></section>
+        <section><h3>Труба и расходники</h3><p>Учитывайте трубу в штуках и метрах, выдачу расходников сверяйте с нормами участка.</p></section>
+      </div>
+    </section>
+    <section class="contact section-space" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div>
+          <h2 id="contact-title">Настроим под ваш участок</h2>
+          <p>Согласуем, какое оборудование считать номерным, какие сроки контролировать и как оформлять выдачу, возврат и проверку. Под эти правила подготовим демоверсию для бесплатной пробы.</p>
+        </div>
+        <a class="button" href="../?module=БПО#contact-options" data-theme-link>Запросить демоверсию</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a class="text-link" href="../" data-theme-link>Все модули ТКРС</a>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+</body>
+</html>

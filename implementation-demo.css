@@ -73,6 +73,9 @@
   margin-bottom: 10px;
 }
 
+[data-impl="bpo"] .impl-switch { flex-wrap: wrap; }
+[data-impl="bpo"] .impl-switch button { flex: 1 0 auto; }
+
 .impl-pane {
   border: 1px solid var(--line);
   border-radius: 6px;

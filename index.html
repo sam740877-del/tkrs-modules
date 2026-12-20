@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Модули учёта для подрядчиков ТКРС</title>
+  <title>ПО для нефтесервиса и ТКРС — учёт оборудования и заявок</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Электрооборудование и БПО, заявки, поверки, документы и допуски. Контроль сроков и движения оборудования на участке ТКРС.">
+  <meta name="description" content="Учёт оборудования, поверок, заявок в MAX и допусков. Демоверсии на примере ТКРС, адаптация под ГРП, ГНКТ, бурение, ДНГ и другие направления нефтесервиса.">
+  <meta name="keywords" content="ПО для нефтесервиса, программы для ТКРС, учёт оборудования КРС и ПРС, учёт электрооборудования, контроль сроков поверки, учёт заявок на ремонт, бот MAX для заявок, учёт оборудования БПО, контроль документов по ТБ, контроль допусков, подключение ИИ-ассистента в MAX">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Модули учёта для подрядчиков ТКРС">
-  <meta property="og:description" content="Электрооборудование и БПО, заявки, поверки, документы и допуски. Контроль сроков и движения оборудования на участке ТКРС.">
+  <meta property="og:title" content="Учёт оборудования и заявок для нефтесервиса">
+  <meta property="og:description" content="Оборудование, поверки, заявки через MAX, документы и допуски. Показываем на примере ТКРС. Настроим модули под ваш нефтесервисный участок.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://sam740877-del.github.io/tkrs-modules/">
   <meta property="og:image" content="https://sam740877-del.github.io/tkrs-modules/assets/pumpjack.png">
@@ -17,13 +18,14 @@
   <meta property="og:image:height" content="538">
   <meta property="og:image:alt" content="Фирменный знак модулей ТКРС — станок-качалка">
   <link rel="icon" type="image/png" href="./assets/pumpjack.png">
-  <link rel="stylesheet" href="./layout.css?v=demo-60">
+  <link rel="stylesheet" href="./layout.css?v=oilfield-adaptation-20261220">
   <link rel="stylesheet" href="./max-demo.css">
-  <link rel="stylesheet" href="./implementation-demo.css?v=aligned-2">
-  <script defer src="./site.js?v=public-1"></script>
-  <script defer src="./layout.js"></script>
+  <link rel="stylesheet" href="./implementation-demo.css?v=bpo-equipment">
+  <script defer src="./metrika.js"></script>
+  <script defer src="./site.js?v=oilfield-adaptation-20261220"></script>
+  <script defer src="./layout.js?v=oilfield-adaptation-20261220"></script>
   <script defer src="./max-demo.js"></script>
-  <script defer src="./implementation-demo.js"></script>
+  <script defer src="./implementation-demo.js?v=oilfield-adaptation-20261220"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -34,8 +36,8 @@
         <span class="brand-sign" aria-hidden="true"></span><span>Модули ТКРС</span>
       </a>
       <nav aria-label="Разделы сайта">
-        <a href="#modules">Модули</a>
-        <a href="#max">MAX</a>
+        <a href="#modules" data-metrika-goal="demo_catalog">Модули и демо</a>
+        <a href="#max" data-metrika-goal="max_examples">MAX</a>
         <a href="#implementation">Внедрение</a>
       </nav>
       <div class="header-tools">
@@ -43,7 +45,7 @@
           <button type="button" data-color-theme="light" aria-pressed="true">Светлая</button>
           <button type="button" data-color-theme="dark" aria-pressed="false">Тёмная</button>
         </div>
-        <a class="header-contact" href="#contact">Запросить показ</a>
+        <a class="header-contact" href="#contact-options" data-metrika-goal="show_general">Запросить показ</a>
       </div>
     </div>
   </header>
@@ -52,55 +54,70 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="scope">Для нефтесервисных подрядчиков</p>
-          <h1 id="hero-title">Учёт и контроль на участке ТКРС</h1>
-          <p>Следите за поверками и заявками, находите электрооборудование и оборудование БПО по номеру. Документы и допуски тоже под контролем. Ответственный видит, каких документов не хватает и у каких истекает срок, чтобы вовремя обновить их и снизить риск штрафов и простоя.</p>
-          <ul class="hero-modules" aria-label="Четыре модуля">
-            <li><a href="#elektro">Учёт электрооборудования</a></li>
-            <li><a href="#requests">Учёт заявок</a></li>
-            <li><a href="#bpo">Учёт БПО</a></li>
-            <li><a href="#tb">Контроль документов и допусков</a></li>
-          </ul>
-          <div class="hero-trial">
-            <strong>Демоверсии на 60 дней бесплатно</strong>
-            <p>Для Windows. Можно попробовать два готовых модуля на своём участке.</p>
-            <ul aria-label="Бесплатные демоверсии">
-              <li><a href="#electro-demo">Учёт электрооборудования</a></li>
-              <li><a href="#requests-demo">Учёт заявок</a></li>
-            </ul>
+          <p class="scope">Четыре модуля учёта для нефтесервиса</p>
+          <h1 id="hero-title">Держите сроки под контролем, пока бригада в работе</h1>
+          <p>Заранее узнайте, что пора заменить прибор или продлить допуск. Найдите оборудование БПО по номеру и проследите за заявкой мастера в MAX до закрытия.</p>
+          <div class="hero-adaptation">
+            <p><strong>Показываем на примере ТКРС. Адаптируем под ваш участок.</strong></p>
+            <p>Настраиваем модули для ГРП, ГНКТ, ПНП, ЗБС, бурения, ДНГ, ГИС, ЦКР, обустройства, ЭПУ и других направлений нефтесервиса.</p>
           </div>
           <div class="actions">
-            <a class="text-link" href="#contact">Запросить показ</a>
+            <a class="button" href="#modules" data-metrika-goal="demo_catalog">Демоверсии для Windows</a>
+            <a class="text-link" href="#contact-options" data-metrika-goal="show_general">Запросить показ</a>
           </div>
+          <p class="hero-trial-note">Учёт электрооборудования и заявок · 60 дней бесплатно</p>
+          <ul class="hero-modules" aria-label="Четыре модуля">
+            <li><a href="#elektro">Электрооборудование</a></li>
+            <li><a href="#requests">Учёт заявок</a></li>
+            <li><a href="#bpo">Оборудование БПО</a></li>
+            <li><a href="#tb">Документы и допуски</a></li>
+          </ul>
         </div>
         <figure class="hero-screen" data-frame="registry">
-          <a class="screen-clip" href="./assets/prototype/registry-light.webp" data-screen data-caption="Реестр электрооборудования" aria-label="Увеличить реестр оборудования">
-            <img src="./assets/prototype/registry-light.webp" width="1920" height="1080" alt="Реестр электрооборудования со сроками поверок и размещением приборов по бригадам" fetchpriority="high">
+          <a class="screen-clip" href="./assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Реестр электрооборудования" aria-label="Увеличить реестр оборудования">
+            <img src="./assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Реестр электрооборудования со сроками поверок и размещением приборов по бригадам" fetchpriority="high">
           </a>
-          <figcaption><span>Модуль учёта электрооборудования · тестовые данные</span><a href="./assets/prototype/registry-light.webp" data-enlarge>Увеличить</a></figcaption>
+          <figcaption><span>Модуль учёта электрооборудования · тестовые данные</span><a href="./assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" data-enlarge>Увеличить</a></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="shell section-space" id="modules" aria-labelledby="modules-title">
+    <section class="shell loss-example" aria-labelledby="loss-title">
+      <div>
+        <h2 id="loss-title">Штрафы и простои бригад</h2>
+        <p>Если допуск сотрудника истёк прямо на объекте и заменить его некем, бригада может потерять смену. Просроченная поверка или отсутствующий документ при проверке могут привести к штрафу и остановке работ.</p>
+      </div>
+      <dl class="loss-figures">
+        <div><dt>За нарушение требований заказчика</dt><dd>Штраф</dd></div>
+        <div><dt>Пока готовят замену или продлевают допуск</dt><dd>Длительный простой</dd></div>
+      </dl>
+    </section>
+
+    <section class="shell section-space" id="modules" aria-labelledby="modules-title" tabindex="-1">
       <div class="section-heading">
-        <h2 id="modules-title">Готовые модули</h2>
+        <h2 id="modules-title">Готовые модули и демоверсии</h2>
+        <p>Для бригад КРС и ПРС на участках ремонта скважин и внутренних служб подрядчика ТКРС: энергетиков, механиков, БПО и специалистов по ТБ.</p>
+        <nav class="actions demo-choices" aria-label="Выбрать демоверсию">
+          <a class="text-link" href="#electro-demo" data-metrika-goal="demo_elektro">Учёт электрооборудования</a>
+          <a class="text-link" href="#requests-demo" data-metrika-goal="demo_zayavki">Учёт заявок</a>
+        </nav>
       </div>
       <article class="module-row" id="elektro">
         <div class="module-copy">
           <h3>Модуль учёта электрооборудования</h3>
           <p class="promise">Подготовьте замену, пока прибор ещё в работе</p>
-          <p>Ответственный заранее получает предупреждение, у какого прибора заканчивается поверка, где он числится и до какой даты нужна замена.</p>
+          <p>Когда у прибора в действующей бригаде подходит срок поверки, главный энергетик заранее получает предупреждение с номером прибора, бригадой и датой. Есть время заменить прибор до проверки супервайзера и снизить риск штрафа или остановки работ.</p>
           <ul>
             <li>Видно, чем заменить прибор и останется ли бригада в комплекте.</li>
             <li>Программа блокирует выдачу со склада при просроченной обязательной поверке.</li>
             <li>По номеру прибора можно найти историю перемещений и его документы.</li>
           </ul>
-          <div class="actions module-actions">
-            <a class="button" href="#contact" data-topic="Электро" data-intent="demo" aria-describedby="electro-demo" aria-label="Запросить демоверсию модуля учёта электрооборудования">Запросить демоверсию</a>
-            <a class="text-link" href="#contact" data-topic="Электро">Запросить показ</a>
+          <a class="button module-detail" href="./elektro/" data-module-page>Как работает учёт электрооборудования <span aria-hidden="true">→</span></a>
+          <div class="demo-panel" id="electro-demo" tabindex="-1">
+            <p><strong>Демоверсия для Windows</strong></p>
+            <p>60 дней бесплатно · до 300 записей в реестре</p>
+            <div class="demo-actions"><a class="button button-outline" href="#contact-options" data-topic="Электро" data-metrika-goal="show_elektro">Запросить демоверсию</a></div>
           </div>
-          <p class="download-status" id="electro-demo" tabindex="-1">Windows · 60 дней бесплатно · до 100 записей в реестре. Готовим установщик к выпуску.</p>
         </div>
         <figure class="module-screen desktop-tour" data-frame="verifications">
           <div class="tour-controls" role="group" aria-label="Рабочий пример модуля учёта электрооборудования" hidden>
@@ -108,10 +125,10 @@
             <button type="button" data-step="stock" aria-pressed="false">Склад</button>
             <button type="button" data-step="replacement" aria-pressed="false">Форма замены</button>
           </div>
-          <a class="screen-clip" href="./assets/prototype/verifications-light.webp" data-screen data-caption="Ближайшие и просроченные поверки" aria-label="Увеличить экран приложения">
-            <img src="./assets/prototype/verifications-light.webp" width="1920" height="1080" alt="Экран поверок модуля учёта электрооборудования на тестовых данных" loading="lazy">
+          <a class="screen-clip" href="./assets/prototype/verifications-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Ближайшие и просроченные поверки" aria-label="Увеличить экран приложения">
+            <img src="./assets/prototype/verifications-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Экран поверок модуля учёта электрооборудования на тестовых данных" loading="lazy">
           </a>
-          <figcaption><span data-frame-label aria-live="polite">Ближайшие и просроченные поверки</span><a href="./assets/prototype/verifications-light.webp" data-enlarge>Увеличить</a></figcaption>
+          <figcaption><span data-frame-label aria-live="polite">Ближайшие и просроченные поверки</span><a href="./assets/prototype/verifications-light.webp?v=oilfield-adaptation-20261220" data-enlarge>Увеличить</a></figcaption>
         </figure>
       </article>
 
@@ -119,17 +136,18 @@
         <div class="module-copy">
           <h3>Модуль учёта заявок</h3>
           <p class="promise">К утреннему селектору уже видно, где застряла работа</p>
-          <p>Мастер подаёт заявку один раз. Она закреплена за службой, а её срок и статус видны до закрытия.</p>
+          <p>Мастер подаёт заявку через MAX один раз. Она закреплена за службой, а её срок и статус видны до закрытия.</p>
           <ul>
-            <li>В очереди видно, что в работе, что просрочено и что ждёт приёмки мастером.</li>
+            <li>В очереди видно, где срок подходит или уже вышел. Ответственная служба может отреагировать, пока открытая заявка не сорвала работу бригады.</li>
             <li>Мастер подтверждает результат или возвращает работу с причиной.</li>
             <li>Руководитель может сравнить сроки по службам и разобрать спор по истории конкретной заявки.</li>
           </ul>
-          <div class="actions module-actions">
-            <a class="button" href="#contact" data-topic="Заявки" data-intent="demo" aria-describedby="requests-demo" aria-label="Запросить демоверсию модуля учёта заявок">Запросить демоверсию</a>
-            <a class="text-link" href="#contact" data-topic="Заявки">Запросить показ</a>
+          <a class="button module-detail" href="./zayavki/" data-module-page>Как работает учёт заявок <span aria-hidden="true">→</span></a>
+          <div class="demo-panel" id="requests-demo" tabindex="-1">
+            <p><strong>Демоверсия для Windows</strong></p>
+            <p>60 дней бесплатно · до 300 активных заявок</p>
+            <div class="demo-actions"><a class="button button-outline" href="#contact-options" data-topic="Заявки" data-metrika-goal="show_zayavki">Запросить демоверсию</a></div>
           </div>
-          <p class="download-status" id="requests-demo" tabindex="-1">Windows · 60 дней бесплатно · до 200 активных заявок. Готовим установщик к выпуску.</p>
         </div>
         <figure class="module-screen desktop-tour" data-frame="requests">
           <div class="tour-controls" role="group" aria-label="Рабочий пример учёта заявок" hidden>
@@ -138,10 +156,10 @@
             <button type="button" data-step="history" aria-pressed="false">После приёмки</button>
             <button type="button" data-step="statistics" aria-pressed="false">Статистика</button>
           </div>
-          <a class="screen-clip" href="./assets/prototype/requests-light.webp" data-screen data-caption="Очередь заявок на тестовых данных" aria-label="Увеличить экран приложения">
-            <img src="./assets/prototype/requests-light.webp" width="1920" height="1080" alt="Активные заявки со службой, бригадой, сроком и статусом" loading="lazy">
+          <a class="screen-clip" href="./assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Очередь заявок на тестовых данных" aria-label="Увеличить экран приложения">
+            <img src="./assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Активные заявки со службой, бригадой, сроком и статусом" loading="lazy">
           </a>
-          <figcaption><span data-frame-label aria-live="polite">Очередь заявок на тестовых данных</span><a href="./assets/prototype/requests-light.webp" data-enlarge>Увеличить</a></figcaption>
+          <figcaption><span data-frame-label aria-live="polite">Очередь заявок на тестовых данных</span><a href="./assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220" data-enlarge>Увеличить</a></figcaption>
         </figure>
       </article>
     </section>
@@ -150,9 +168,13 @@
       <div class="shell">
         <div class="field-intro">
           <h2 id="max-title">Работа с промысла через MAX</h2>
-          <p>Мастер бригады подаёт заявку с телефона через бота в MAX. Он делает это один раз, затем видит ход работы и принимает результат там же. Осваивать настольную программу и повторять заявку на каждом селекторе не нужно.</p>
-          <p>На ПК работают ответственные сотрудники. Например, главный энергетик или его заместитель ведёт реестр и подтверждает перемещения, а начальник службы разбирает заявки. Электромонтёр через MAX сообщает о выполнении или замене прибора с серийными номерами. По умолчанию он передаёт сведения на проверку начальнику. Начальник подтверждает или оспаривает операцию, и только подтверждённая замена меняет реестр.</p>
-          <p>Для отправки сообщения нужна связь на телефоне. Роли и порядок согласования можно настроить под участок. Выберите сценарий ниже, чтобы увидеть результат каждого действия в настольной программе.</p>
+          <p><strong>Один бот для заявок и оборудования.</strong> Мастер подаёт заявку с телефона, видит её статус и принимает работу в MAX. Электромонтёр сообщает о выполнении или замене прибора, а главный энергетик или его заместитель подтверждает изменения в реестре.</p>
+          <p>Выберите модуль и пройдите рабочий сценарий. На снимках программы видно, как действия в MAX меняют очередь или реестр.</p>
+          <details class="field-details">
+            <summary>Как подключается общий бот</summary>
+            <p>Поддержка выдаёт ключ подключения. Ответственный на ПК приглашает сотрудников по ролям. В уведомлениях видны организация и модуль. Для отправки нужна связь на телефоне. Если ПК выключен, заявка ждёт доставки и появится в очереди после синхронизации.</p>
+            <p>Рабочие базы хранятся у вас. Наш сервер ведёт привязки пользователей и очередь сообщений MAX. По запросу подключим ваш бот или ИИ-ассистента через API.</p>
+          </details>
         </div>
         <div class="max-section-grid">
           <div id="max-demo">
@@ -187,10 +209,14 @@
               <button type="button" data-step="docs-pdf" aria-pressed="false">Открытая копия</button>
               <button type="button" data-step="docs-missing" aria-pressed="false">Нет копии</button>
             </div>
-            <a class="screen-clip" data-screen href="./assets/prototype/docs-card-light.webp">
-              <img src="./assets/prototype/docs-card-light.webp" width="1152" height="730" alt="Учебные вложения в карточке газоанализатора ДЕМО-028" loading="lazy">
+            <a class="screen-clip" data-screen href="./assets/prototype/docs-card-light.webp?v=oilfield-adaptation-20261220">
+              <img src="./assets/prototype/docs-card-light.webp?v=oilfield-adaptation-20261220" width="1152" height="730" alt="Учебные вложения в карточке газоанализатора DEMO-0013" loading="lazy">
             </a>
-            <figcaption><span data-frame-label aria-live="polite">Учебные вложения в карточке прибора</span><a data-enlarge href="./assets/prototype/docs-card-light.webp">Крупнее</a></figcaption>
+            <figcaption>
+              <span data-frame-label aria-live="polite">Учебные вложения в карточке прибора</span>
+              <a data-doc-sample href="./assets/prototype/microsense-demo-passport.pdf?v=oilfield-adaptation-20261220" target="_blank" rel="noopener" hidden>Открыть PDF</a>
+              <a data-enlarge href="./assets/prototype/docs-card-light.webp?v=oilfield-adaptation-20261220">Крупнее</a>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -199,26 +225,28 @@
     <section class="shell section-space" id="implementation" aria-labelledby="implementation-title">
       <div class="section-heading">
         <h2 id="implementation-title">БПО и ТБ под правила вашего участка</h2>
-        <p>Оборудование теряется при передачах, а просроченный допуск может обернуться штрафом или остановкой бригады. Эти модули настраиваются под ваши правила учёта, требования заказчика и ответственных.</p>
-        <p>Демоверсию собираю после того, как мы разберём ваши процессы. Опишите, что и как вы учитываете на участке, и я подготовлю сборку для бесплатной пробы на ограниченный срок.</p>
+        <p>Адаптируем любой из четырёх модулей под ваш нефтесервисный процесс. Настроим справочники, роли, правила выдачи и возврата, согласования и уведомления с учётом требований заказчика.</p>
+        <p>Для БПО и ТБ готовим демоверсию после знакомства с вашей работой. Опишите, что и как вы учитываете на участке, и мы подготовим сборку для бесплатной пробы на ограниченный срок.</p>
       </div>
       <div class="implementation-grid">
         <article id="bpo">
           <h3>Модуль учёта БПО</h3>
-          <p class="promise">Найдите оборудование по номеру и выясните, где возник перерасход</p>
-          <p>Видно, что передали со склада, у какой бригады числится оборудование и когда его нужно вернуть или проверить. По истории проще разобраться, на какой передаче оно потерялось.</p>
-          <p>Труба учитывается в штуках и метрах. Для расходников настроим ваши нормы, чтобы ответственный видел отклонения по бригадам.</p>
+          <p class="promise">Знайте, где дорогой инвентарь и когда его пора заменить</p>
+          <p>По номеру элеватора, инструмента или вагона видно, где он находится, исправен ли и где лежит его техническая документация. Выдачи, передачи между бригадами и возвраты сохраняются в истории.</p>
+          <p>Когда у оборудования в бригаде подходит поверка, дефектоскопия или другой контрольный срок, ответственный заранее получает предупреждение и успевает подготовить замену. Учёт трубы и расходников дополняет реестр.</p>
+          <div class="implementation-actions actions"><a class="button module-detail" href="./bpo/" data-module-page>Как работает учёт БПО <span aria-hidden="true">→</span></a><a class="text-link" href="#contact-options" data-topic="БПО" data-metrika-goal="show_bpo">Запросить демоверсию БПО</a></div>
           <div class="impl-demo" data-impl="bpo" aria-label="Демонстрация БПО" hidden>
             <div class="impl-top">
-              <span>Демо · настройка под ваш участок</span>
+              <span>Симуляция · настройка под ваш участок</span>
               <button type="button" data-play aria-label="Автопоказ БПО"><span data-play-icon aria-hidden="true">▶</span> <span data-play-label>Показать</span></button>
             </div>
             <div class="impl-screen">
               <div class="impl-switch" role="group" aria-label="Разделы БПО">
-                <button type="button" data-view="consumables" aria-controls="impl-consumables" aria-pressed="true">Расходники</button>
-                <button type="button" data-view="pipes" aria-controls="impl-pipes" aria-pressed="false">Труба</button>
+                <button type="button" data-view="equipment" data-hint="Откройте карточку элеватора, чтобы увидеть срок дефектоскопии и историю." aria-controls="impl-equipment" aria-pressed="true">Оборудование</button>
+                <button type="button" data-view="pipes" data-hint="Откройте НКТ 73, чтобы посмотреть последнюю передачу." aria-controls="impl-pipes" aria-pressed="false">Труба</button>
+                <button type="button" data-view="consumables" data-hint="Откройте позицию и измените количество выдачи." aria-controls="impl-consumables" aria-pressed="false">Расходники</button>
               </div>
-              <div class="impl-pane" data-pane="consumables" id="impl-consumables">
+              <div class="impl-pane" data-pane="consumables" id="impl-consumables" hidden>
                 <div class="impl-context">КРС-7 · Ведомость выдачи за декабрь</div>
                 <button class="impl-row" type="button" data-expand aria-expanded="false" aria-controls="impl-issue">
                   <span><strong>Круг отрезной Ø125</strong><small>Выдано 12 из 20 шт. по норме</small></span><span class="impl-arrow" aria-hidden="true">›</span>
@@ -251,20 +279,51 @@
                 </div>
                 <div class="impl-row impl-context-row"><span><strong>НКТ 60</strong><small>30 шт. · 285 м на складе</small></span></div>
               </div>
+              <div class="impl-pane" data-pane="equipment" id="impl-equipment">
+                <div class="impl-context">Реестр оборудования · 20 декабря 2026</div>
+                <button class="impl-row impl-alert" type="button" data-expand aria-expanded="false" aria-controls="impl-unit-2207">
+                  <span><strong>Элеватор ЭТА-50</strong><small>Серийный № ЭЛ-2207 · КРС-1 · в работе</small></span><span class="impl-badge">6 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-unit-2207" hidden>
+                  <dl class="impl-record">
+                    <div><dt>Размещение</dt><dd>Бригада КРС-1</dd></div>
+                    <div><dt>Дефектоскопия до</dt><dd><time datetime="2026-12-26">26 декабря 2026</time></dd></div>
+                  </dl>
+                  <strong>История перемещений</strong>
+                  <ul class="impl-log">
+                    <li><time datetime="2026-12-18">18 дек.</time><span>КРС-7 → КРС-1</span></li>
+                    <li><time datetime="2026-12-03">3 дек.</time><span>Склад БПО → КРС-7</span></li>
+                  </ul>
+                </div>
+                <button class="impl-row" type="button" data-expand aria-expanded="false" aria-controls="impl-unit-2208">
+                  <span><strong>Элеватор ЭТА-50</strong><small>Серийный № ЭЛ-2208 · Склад БПО</small></span><span class="impl-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="impl-detail" id="impl-unit-2208" hidden>
+                  <dl class="impl-record">
+                    <div><dt>Размещение</dt><dd>Склад БПО</dd></div>
+                    <div><dt>Дефектоскопия до</dt><dd><time datetime="2027-02-04">4 февраля 2027</time></dd></div>
+                  </dl>
+                  <strong>История перемещений</strong>
+                  <ul class="impl-log">
+                    <li><time datetime="2026-12-15">15 дек.</time><span>КРС-2 → Склад БПО</span></li>
+                    <li><time datetime="2026-12-01">1 дек.</time><span>Склад БПО → КРС-2</span></li>
+                  </ul>
+                </div>
+              </div>
               <span class="impl-cursor" aria-hidden="true" hidden></span>
             </div>
-            <div class="impl-caption" role="status" data-caption>Откройте позицию и измените количество выдачи.</div>
+            <div class="impl-caption" role="status" data-caption>Откройте карточку элеватора, чтобы увидеть срок дефектоскопии и историю.</div>
           </div>
-          <a class="text-link" href="#contact" data-topic="БПО">Запросить демоверсию БПО</a>
         </article>
         <article id="tb">
           <h3>Модуль контроля документов и допусков (ТБ)</h3>
-          <p class="promise">Успейте продлить допуск до выезда и во время работы на объекте</p>
-          <p>По сотруднику, технике и оборудованию видно, есть ли нужный пропуск, удостоверение или другой документ, где его копия и когда заканчивается срок.</p>
-          <p>Для людей и техники, которые уже в работе, настроим предупреждения с нужным запасом времени. Ответственный сможет подготовить продление до проверки или остановки работ.</p>
+          <p class="promise">Успейте продлить допуск, пока бригада работает</p>
+          <p>В одном реестре видны сроки обучения и удостоверений сотрудников, личные пропуска и пропуска на автомобили и вагоны. Из карточки можно открыть копию и увидеть, какого документа не хватает.</p>
+          <p>Если человек или техника уже на объекте, предупреждение появляется заранее и получает приоритет. Есть время продлить документ или подготовить замену до проверки и вынужденного простоя.</p>
+          <div class="implementation-actions actions"><a class="button module-detail" href="./tb/" data-module-page>Как работает контроль допусков <span aria-hidden="true">→</span></a><a class="text-link" href="#contact-options" data-topic="ТБ" data-metrika-goal="show_tb">Запросить демоверсию ТБ</a></div>
           <div class="impl-demo" data-impl="tb" aria-label="Демонстрация ТБ" hidden>
             <div class="impl-top">
-              <span>Демо · настройка под ваш участок</span>
+              <span>Учебный пример · <time datetime="2026-12-20">20 декабря 2026</time></span>
               <button type="button" data-play aria-label="Автопоказ ТБ"><span data-play-icon aria-hidden="true">▶</span> <span data-play-label>Показать</span></button>
             </div>
             <div class="impl-screen">
@@ -273,42 +332,42 @@
                 <button type="button" data-view="people" aria-controls="impl-people" aria-pressed="false">Люди</button>
               </div>
               <div class="impl-pane" data-pane="vehicles" id="impl-vehicles">
-                <div class="impl-context">Бригада КРС-7 · Документы на технику</div>
+                <div class="impl-context">Бригада КРС-1 · Документы на технику</div>
                 <button class="impl-row impl-alert" type="button" data-expand aria-expanded="false" aria-controls="impl-vehicle-detail">
-                  <span><strong>Истекает пропуск на машину</strong><small>ДЕМО-07 · на объекте</small></span><span class="impl-badge">10 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
+                  <span><strong>Истекает пропуск на вагон</strong><small>ВГ-014 · вагон-сушилка · на объекте</small></span><span class="impl-badge">8 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
                 </button>
                 <div class="impl-detail" id="impl-vehicle-detail" hidden>
                   <dl class="impl-record">
-                    <div><dt>Документ</dt><dd>Пропуск на объект</dd></div><div><dt>Действует до</dt><dd>25 декабря 2026</dd></div>
-                    <div><dt>Статус машины</dt><dd>На объекте · КРС-7</dd></div><div><dt>Ответственный</dt><dd>Диспетчер участка</dd></div>
+                    <div><dt>Документ</dt><dd>Пропуск на объект</dd></div><div><dt>Действует до</dt><dd>28 декабря 2026</dd></div>
+                    <div><dt>Статус вагона</dt><dd>На объекте · КРС-1</dd></div><div><dt>Ответственный</dt><dd>Диспетчер участка</dd></div>
                   </dl>
                   <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-vehicle-copy">Открыть копию пропуска</button>
                   <div class="impl-document" id="impl-vehicle-copy" hidden>
                     <span>Учебная копия · данные вымышлены</span>
-                    <strong>Пропуск на объект № ДЕМО-018</strong>
+                    <strong>Пропуск на объект № ТВ-014</strong>
                     <dl class="impl-record">
-                      <div><dt>Техника</dt><dd>ДЕМО-07</dd></div><div><dt>Срок действия</dt><dd>25.11.2026 — 25.12.2026</dd></div>
+                      <div><dt>Техника</dt><dd>ВГ-014</dd></div><div><dt>Срок действия</dt><dd>28.11.2026 — 28.12.2026</dd></div>
                     </dl>
                   </div>
                 </div>
-                <div class="impl-row impl-context-row"><span><strong>Пропуск на ДЕМО-12</strong><small>Действует до 26 января 2027</small></span></div>
+                <div class="impl-row impl-context-row"><span><strong>Пропуск на автомобиль ДЕМО-07</strong><small>Действует до 14 января 2027</small></span></div>
               </div>
               <div class="impl-pane" data-pane="people" id="impl-people" hidden>
-                <div class="impl-context">Бригада КРС-7 · Документы сотрудников</div>
+                <div class="impl-context">Бригада КРС-1 · Документы сотрудников</div>
                 <button class="impl-row impl-alert" type="button" data-expand aria-expanded="false" aria-controls="impl-person-detail">
-                  <span><strong>Истекает срок обучения</strong><small>Оператор ТКРС · на вахте</small></span><span class="impl-badge">5 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
+                  <span><strong>Истекает срок обучения</strong><small>Бурильщик КРС · на вахте</small></span><span class="impl-badge">5 дней</span><span class="impl-arrow" aria-hidden="true">›</span>
                 </button>
                 <div class="impl-detail" id="impl-person-detail" hidden>
                   <dl class="impl-record">
-                    <div><dt>Документ</dt><dd>Протокол проверки знаний</dd></div><div><dt>Действует до</dt><dd>20 декабря 2026</dd></div>
-                    <div><dt>Статус</dt><dd>На вахте · КРС-7</dd></div><div><dt>Ответственный</dt><dd>Специалист по охране труда</dd></div>
+                    <div><dt>Документ</dt><dd>Протокол проверки знаний</dd></div><div><dt>Действует до</dt><dd>25 декабря 2026</dd></div>
+                    <div><dt>Статус</dt><dd>На вахте · КРС-1</dd></div><div><dt>Ответственный</dt><dd>Специалист по охране труда</dd></div>
                   </dl>
                   <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-person-copy">Открыть копию протокола</button>
                   <div class="impl-document" id="impl-person-copy" hidden>
                     <span>Учебная копия · данные вымышлены</span>
-                    <strong>Протокол проверки знаний № ДЕМО-024</strong>
+                    <strong>Протокол проверки знаний № ДЕМО-025</strong>
                     <dl class="impl-record">
-                      <div><dt>Сотрудник</dt><dd>ДЕМО-024 · оператор ТКРС</dd></div><div><dt>Следующая проверка</dt><dd>20.12.2026</dd></div>
+                      <div><dt>Сотрудник</dt><dd>ДЕМО-025 · бурильщик КРС</dd></div><div><dt>Следующая проверка</dt><dd>25.12.2026</dd></div>
                     </dl>
                   </div>
                 </div>
@@ -317,15 +376,15 @@
                 </button>
                 <div class="impl-detail" id="impl-person-pass" hidden>
                   <dl class="impl-record">
-                    <div><dt>Документ</dt><dd>Личный пропуск на объект</dd></div><div><dt>Действует до</dt><dd>22 декабря 2026</dd></div>
-                    <div><dt>Статус</dt><dd>На объекте · КРС-7</dd></div><div><dt>Ответственный</dt><dd>Диспетчер участка</dd></div>
+                    <div><dt>Документ</dt><dd>Личный пропуск на объект</dd></div><div><dt>Действует до</dt><dd>27 декабря 2026</dd></div>
+                    <div><dt>Статус</dt><dd>На объекте · КРС-1</dd></div><div><dt>Ответственный</dt><dd>Диспетчер участка</dd></div>
                   </dl>
                   <button class="impl-link" type="button" data-expand aria-expanded="false" aria-controls="impl-person-pass-copy">Открыть копию личного пропуска</button>
                   <div class="impl-document" id="impl-person-pass-copy" hidden>
                     <span>Учебная копия · данные вымышлены</span>
                     <strong>Личный пропуск № ДЕМО-031</strong>
                     <dl class="impl-record">
-                      <div><dt>Сотрудник</dt><dd>ДЕМО-031 · помощник бурильщика</dd></div><div><dt>Срок действия</dt><dd>22.11.2026 — 22.12.2026</dd></div>
+                      <div><dt>Сотрудник</dt><dd>ДЕМО-031 · помощник бурильщика</dd></div><div><dt>Срок действия</dt><dd>27.11.2026 — 27.12.2026</dd></div>
                     </dl>
                   </div>
                 </div>
@@ -334,7 +393,6 @@
             </div>
             <div class="impl-caption" role="status" data-caption>Откройте предупреждение или переключитесь на документы сотрудников.</div>
           </div>
-          <a class="text-link" href="#contact" data-topic="ТБ">Запросить демоверсию ТБ</a>
         </article>
       </div>
     </section>
@@ -342,22 +400,41 @@
     <section class="contact section-space" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-grid">
         <div><h2 id="contact-title">Покажу на примере вашего участка</h2>
-        <p>Меня зовут Алексей. Я системный аналитик по образованию. Работал технологом КРС в нефтесервисе и координировал работу 20 бригад.</p>
-        <p>На участке я видел, сколько времени уходит на повторные заявки, поиск оборудования и проверку документов. Я сам разработал эти четыре модуля, чтобы у мастеров, служб и руководителей были под рукой сведения, от которых зависит работа бригады.</p>
+        <p>Меня зовут Алексей. Я разработчик этих модулей с профильным образованием в области системного анализа. В нефтесервисе работал технологом КРС и координировал работу 20 бригад.</p>
+        <p>При проектировании я опирался на рабочие ситуации с участка: повторные заявки на селекторе, поиск оборудования между бригадами и проверку документов перед выездом. В каждом модуле ответственный видит, где нужно вмешаться и сколько времени у него есть.</p>
         <p>На созвоне вместе разберём, кто у вас ведёт учёт, кто принимает решения и на каком шаге чаще всего теряется время. Первый показ проведу в браузере.</p></div>
-        <div class="contact-form">
-          <label for="topic">Тема обращения</label>
-          <select id="topic" name="topic">
-            <option value="Электро">Модуль учёта электрооборудования</option><option value="Заявки">Модуль учёта заявок</option>
-            <option value="БПО">Модуль учёта БПО</option><option value="ТБ">Модуль контроля документов и допусков (ТБ)</option>
-          </select>
+        <div class="contact-form" id="contact-options" tabindex="-1">
+          <div class="contact-topic" hidden>
+            <label for="topic">Тема обращения</label>
+            <select id="topic" name="topic">
+              <option value="Электро">Электрооборудование</option><option value="Заявки">Учёт заявок</option>
+              <option value="БПО">Оборудование БПО</option><option value="ТБ">Документы и допуски</option>
+            </select>
+          </div>
+          <div class="actions" role="group" aria-label="Связаться напрямую">
+            <a class="text-link" href="tel:+79957722202" data-metrika-goal="contact_phone">Позвонить</a>
+            <a class="text-link" href="https://max.ru/u/f9LHodD0cOKd94w_YN5Na6RHvQ6XZJmPFayQuSIc2Rz3W8r3n0xcs-XrQyU" data-metrika-goal="contact_max">Написать в MAX</a>
+          </div>
           <div class="contact-process" id="contact-process" hidden>
             <label for="process-details">Как устроена работа на вашем участке</label>
             <textarea id="process-details" rows="3" placeholder="Что учитываете, кто отвечает и где сейчас возникают задержки"></textarea>
           </div>
           <button class="button" id="copy-request" type="button" hidden>Скопировать черновик</button>
-          <p id="request-status" role="status">Подготовьте обращение и отправьте его через удобный контакт ниже.</p>
+          <p id="request-status" role="status" hidden>Подготовьте обращение и отправьте его через удобный контакт.</p>
           <textarea id="request-text" aria-label="Черновик обращения" readonly hidden rows="4"></textarea>
+          <details class="question-panel" id="question-panel">
+            <summary>Задать вопрос</summary>
+            <form id="question-form" data-question-endpoint="" hidden>
+              <label for="question-reply">Куда вам ответить</label>
+              <input id="question-reply" name="reply" type="text" placeholder="Почта, телефон или Telegram" required minlength="3" maxlength="120">
+              <label for="question-message">Ваш вопрос</label>
+              <textarea id="question-message" name="message" rows="3" required minlength="5" maxlength="2000"></textarea>
+              <div hidden><label for="question-website">Сайт</label><input id="question-website" name="website" tabindex="-1" autocomplete="off"></div>
+              <button class="button" type="submit">Отправить вопрос</button>
+              <p id="question-status" role="status"></p>
+            </form>
+            <a class="text-link" id="question-mail" href="mailto:yapryntzev2010@yandex.ru?subject=Вопрос%20с%20сайта%20ТКРС">Написать на почту</a>
+          </details>
         </div>
       </div>
     </section>
@@ -365,18 +442,18 @@
   <footer>
     <div class="shell footer-inner">
       <nav class="footer-contacts" aria-label="Контакты Алексея">
-        <a href="tel:+79957722202"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>+7 (995) 772‑22‑02</a>
+        <a href="tel:+79957722202" data-metrika-goal="contact_phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></svg>+7 (995) 772‑22‑02</a>
         <a href="mailto:yapryntzev2010@yandex.ru"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>yapryntzev2010@yandex.ru</a>
         <a href="https://t.me/forgotten_feel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7ZM10 14l5-5"/></svg>Telegram</a>
-        <a href="https://max.ru/u/f9LHodD0cOKd94w_YN5Na6RHvQ6XZJmPFayQuSIc2Rz3W8r3n0xcs-XrQyU"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-4.3-1L3 21l1-4.7A9 9 0 1 1 21 12Z"/><path d="M8 13.5v-3l4 3 4-3v3"/></svg>MAX</a>
+        <a href="https://max.ru/u/f9LHodD0cOKd94w_YN5Na6RHvQ6XZJmPFayQuSIc2Rz3W8r3n0xcs-XrQyU" data-metrika-goal="contact_max"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-4.3-1L3 21l1-4.7A9 9 0 1 1 21 12Z"/><path d="M8 13.5v-3l4 3 4-3v3"/></svg>MAX</a>
       </nav>
       <a href="#top">Наверх</a>
     </div>
   </footer>
   <dialog id="screen-viewer" aria-labelledby="screen-caption" closedby="any">
-    <div class="viewer-bar"><p id="screen-caption"></p><form method="dialog"><button class="viewer-close" aria-label="Закрыть скриншот" autofocus>×</button></form></div>
-    <div class="viewer-scroll" tabindex="0" aria-label="Скриншот с прокруткой"><img id="viewer-image" alt=""></div>
-    <a class="viewer-original" id="viewer-original" href="./assets/prototype/registry-light.webp" target="_blank" rel="noopener">Открыть оригинал</a>
+    <div class="viewer-bar"><p id="screen-caption"></p><form class="viewer-controls" method="dialog"><button class="viewer-close" aria-label="Закрыть скриншот" autofocus>×</button></form></div>
+    <img id="viewer-image" alt="">
+    <a class="viewer-original" id="viewer-original" href="./assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" target="_blank" rel="noopener">Открыть оригинал</a>
   </dialog>
 </body>
 </html>

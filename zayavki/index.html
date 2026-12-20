@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт заявок бригад КРС и ПРС через MAX — контроль сроков</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Мастер подаёт заявку с телефона, служба отмечает выполнение, мастер принимает работу или возвращает её с причиной. Программа для Windows и демоверсия на 60 дней.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Учёт заявок бригад КРС и ПРС через MAX — контроль сроков">
+  <meta property="og:description" content="Мастер подаёт заявку с телефона, служба отмечает выполнение, мастер принимает работу или возвращает её с причиной. Программа для Windows и демоверсия на 60 дней.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://sam740877-del.github.io/tkrs-modules/zayavki/">
+  <meta property="og:image" content="https://sam740877-del.github.io/tkrs-modules/assets/pumpjack.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="570">
+  <meta property="og:image:height" content="538">
+  <meta property="og:image:alt" content="Фирменный знак модулей ТКРС — станок-качалка">
+  <link rel="icon" type="image/png" href="../assets/pumpjack.png">
+  <link rel="stylesheet" href="../layout.css?v=oilfield-adaptation-20261220">
+  <script defer src="../metrika.js"></script>
+  <script defer src="../site.js?v=oilfield-adaptation-20261220"></script>
+  <script defer src="../module-page.js?v=oilfield-adaptation-20261220"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="masthead" id="top">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../" data-theme-link aria-label="Модули ТКРС, главная">
+        <img class="brand-icon" src="../assets/pumpjack.png" width="30" height="30" alt="">
+        <span class="brand-sign" aria-hidden="true"></span><span>Модули ТКРС</span>
+      </a>
+      <nav aria-label="Разделы страницы">
+        <a href="../#modules" data-theme-link data-metrika-goal="demo_catalog">Все модули</a>
+        <a href="#guide">Инструкция</a>
+        <a href="#start">Установка</a>
+      </nav>
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="Цветовая тема" hidden>
+          <button type="button" data-color-theme="light" aria-pressed="true">Светлая</button>
+          <button type="button" data-color-theme="dark" aria-pressed="false">Тёмная</button>
+        </div>
+        <a class="header-contact" href="../?module=Заявки#contact-options" data-theme-link data-metrika-goal="show_zayavki">Запросить показ</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="scope">Модуль учёта заявок для КРС и ПРС</p>
+          <h1 id="hero-title">Заявки бригад через MAX</h1>
+          <p>Мастер подаёт заявку один раз с телефона. На утреннем селекторе уже видно, какая служба её получила, сколько времени прошло и где сорван срок.</p>
+          <a class="button module-detail" href="#guide">Посмотреть, как проходит заявка <span aria-hidden="true">↓</span></a>
+          <div class="demo-panel" id="demo" tabindex="-1">
+            <strong>60 дней бесплатно · до 300 активных заявок</strong>
+            <div class="demo-actions"><a class="button button-outline" href="../?module=Заявки#contact-options" data-theme-link data-metrika-goal="show_zayavki">Запросить демоверсию</a></div>
+          </div>
+          <a class="text-link" href="../?scenario=requests#max" data-theme-link data-metrika-goal="max_examples">Попробовать сценарий в MAX на сайте</a>
+        </div>
+        <figure class="hero-screen">
+          <a class="screen-clip" href="../assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Очередь заявок на рабочем месте технолога" aria-label="Увеличить снимок «Очередь заявок на рабочем месте технолога»">
+            <img src="../assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Окно учёта заявок со службой, бригадой, сроком и статусом каждой работы" fetchpriority="high">
+          </a>
+          <figcaption><span>Очередь заявок на рабочем месте технолога · тестовые данные</span><a data-enlarge href="../assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="shell section-space" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <h2 id="guide-title">От заявки до приёмки</h2>
+        <p>В вагоне-сушилке КРС-7 нужно заменить два светильника. Проследим, как одна заявка проходит через энергослужбу и возвращается к мастеру.</p>
+      </div>
+      <article class="module-row">
+        <div class="module-copy">
+          <h3>1. Мастер подаёт заявку</h3>
+          <p class="promise">В MAX откройте «Заявки» и нажмите «Подать заявку». Выберите энергослужбу, опишите работу, укажите срочность и срок. Сверьте карточку и нажмите «Подать».</p>
+          <p>Дождитесь номера заявки от бота. Если рабочий ПК выключен, сообщение ждёт обработки. После синхронизации технолог увидит заявку в очереди.</p>
+        </div>
+        <figure class="module-screen">
+          <a class="screen-clip" href="../assets/prototype/role-service-active-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Заявка № 1 у энергослужбы" aria-label="Увеличить снимок «Заявка № 1 у энергослужбы»">
+            <img src="../assets/prototype/role-service-active-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Активная заявка бригады КРС-7 на замену двух светильников в вагоне-сушилке" loading="lazy">
+          </a>
+          <figcaption><span>Заявка № 1 у энергослужбы</span><a data-enlarge href="../assets/prototype/role-service-active-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+        </figure>
+      </article>
+      <article class="module-row">
+        <div class="module-copy">
+          <h3>2. Служба сдаёт работу</h3>
+          <p class="promise">Начальник энергослужбы получает заявку и поручает работу сотруднику. После замены светильников начальник или исполнитель нажимает «Выполнено».</p>
+          <p>На ПК заявка остаётся активной и ждёт решения мастера. Если работа включала замену номерного прибора, сведения о ней отдельно передают в модуль учёта электрооборудования.</p>
+        </div>
+        <figure class="module-screen">
+          <a class="screen-clip" href="../assets/prototype/sync-request-check-direct-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Работа выполнена и ждёт приёмки" aria-label="Увеличить снимок «Работа выполнена и ждёт приёмки»">
+            <img src="../assets/prototype/sync-request-check-direct-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Заявка № 1 в очереди после сообщения службы о выполнении" loading="lazy">
+          </a>
+          <figcaption><span>Работа выполнена и ждёт приёмки</span><a data-enlarge href="../assets/prototype/sync-request-check-direct-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+        </figure>
+      </article>
+      <article class="module-row">
+        <div class="module-copy">
+          <h3>3. Мастер проверяет результат</h3>
+          <p class="promise">Если оба светильника работают, нажмите «Подтвердить». Если один не включается, выберите «Вернуть работу» и укажите причину. Служба исправит замечание и сдаст ту же заявку повторно.</p>
+          <p>После подтверждения заявка перейдёт в историю. В статистике руководитель увидит, сколько раз службу просили доработать результат и уложилась ли она в срок.</p>
+        </div>
+        <figure class="module-screen">
+          <a class="screen-clip" href="../assets/prototype/role-admin-statistics-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Отчёт после возврата и повторной сдачи" aria-label="Увеличить снимок «Отчёт после возврата и повторной сдачи»">
+            <img src="../assets/prototype/role-admin-statistics-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Статистика по заявке № 1 с одним возвратом и двумя сдачами работы" loading="lazy">
+          </a>
+          <figcaption><span>Отчёт после возврата и повторной сдачи</span><a data-enlarge href="../assets/prototype/role-admin-statistics-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+        </figure>
+      </article>
+    </section>
+    <section class="field section-space" id="start" aria-labelledby="start-title">
+      <div class="shell">
+        <h2 id="start-title">Первый запуск на вашем ПК</h2>
+        <div class="contact-grid">
+          <div>
+            <p><strong>Установка.</strong> Запустите установщик в 64-разрядной Windows 10 или 11. Выберите отдельные папки для программы и документов на локальном диске NTFS.</p>
+            <p><strong>Активация.</strong> Укажите организацию и один контакт. Согласие на обратную связь добровольное. Срок демо отсчитывается с первой успешной активации. После неё с локальной базой можно работать без интернета.</p>
+          </div>
+          <div>
+            <p><strong>Учебная база.</strong> Выберите «Посмотреть примеры». На ПК откройте «Активные заявки» → «Добавить заявку». Укажите бригаду и службу, опишите работу и задайте срок. Так можно проверить очередь без подключения бота.</p>
+            <p><strong>Общий бот MAX.</strong> Для работы с телефона запросите у поддержки ключ подключения. В мастере настройки MAX назначьте мастеров бригад и начальников служб, каждому отправьте личную ссылку. Порядок подключения описан в разделе 6 руководства.</p>
+          </div>
+        </div>
+        <div class="actions field-docs">
+          <a class="button" href="#demo" data-metrika-goal="demo_zayavki">Перейти к запросу демоверсии</a>
+          <a class="text-link" href="../?module=Заявки#contact-options" data-theme-link data-metrika-goal="show_zayavki">Запросить показ</a>
+          <a class="text-link" href="../elektro/" data-theme-link>Как подтвердить замену прибора</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a href="../" data-theme-link>На главную</a>
+      <a href="../?module=Заявки#contact-options" data-theme-link>Связаться с разработчиком</a>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+  <dialog id="screen-viewer" aria-labelledby="screen-caption" closedby="any">
+    <div class="viewer-bar"><p id="screen-caption"></p><form class="viewer-controls" method="dialog"><button class="viewer-close" aria-label="Закрыть скриншот" autofocus>×</button></form></div>
+    <img id="viewer-image" alt="">
+    <a class="viewer-original" id="viewer-original" href="../assets/prototype/requests-light.webp?v=oilfield-adaptation-20261220" target="_blank" rel="noopener">Открыть оригинал</a>
+  </dialog>
+</body>
+</html>

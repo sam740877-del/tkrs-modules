@@ -3,6 +3,9 @@
 
   const steps = {
     bpo: [
+      ['[aria-controls="impl-unit-2207"]', "Элеватор ЭЛ-2207 уже в бригаде КРС-1. Через шесть дней истекает срок дефектоскопии."],
+      ['[aria-controls="impl-unit-2208"]', "ЭЛ-2208 сейчас на складе. Срок дефектоскопии до 4 февраля."],
+      ['[data-view="consumables"]', "В отдельном разделе видно, сколько расходников выдали по норме."],
       ['[aria-controls="impl-issue"]', "Открываем выдачу отрезных кругов по бригаде."],
       ["#impl-quantity", "Если выдать 12 шт., расход превысит норму на 4 шт.", 12],
       ['[aria-controls="impl-issue-log"]', "В журнале видны предыдущие выдачи."],
@@ -10,10 +13,10 @@
       ['[aria-controls="impl-pipe-log"]', "По НКТ 73 видно, сколько трубы передано и какой бригаде."],
     ],
     tb: [
-      ['[aria-controls="impl-vehicle-detail"]', "Пропуск истекает через 10 дней. Машина уже на объекте."],
+      ['[aria-controls="impl-vehicle-detail"]', "Пропуск на вагон истекает через 8 дней. Вагон уже на объекте."],
       ['[aria-controls="impl-vehicle-copy"]', "Ответственный и копия пропуска доступны из карточки."],
       ['[data-view="people"]', "Тот же контроль действует для документов сотрудников."],
-      ['[aria-controls="impl-person-detail"]', "У оператора на вахте срок обучения истекает через 5 дней."],
+      ['[aria-controls="impl-person-detail"]', "У бурильщика на вахте срок обучения истекает через 5 дней."],
       ['[aria-controls="impl-person-copy"]', "Из карточки открывается учебная копия протокола проверки знаний."],
       ['[aria-controls="impl-person-pass"]', "Личный пропуск помощника бурильщика истекает через 7 дней. Он уже на объекте."],
       ['[aria-controls="impl-person-pass-copy"]', "В учебной копии виден срок действия личного пропуска."],
@@ -141,13 +144,19 @@
           updateQuantity();
         }
         caption.textContent = description;
+        if (root.dataset.impl === "bpo" && caption.getBoundingClientRect().bottom > window.innerHeight) {
+          caption.scrollIntoView({ block: "nearest", behavior: "instant" });
+        }
         await delay(1250);
       }
 
       if (currentRun === run) stop("Показ завершён. Попробуйте управлять экраном сами.");
     }
 
-    for (const button of views) button.addEventListener("click", () => showView(button.dataset.view));
+    for (const button of views) button.addEventListener("click", () => {
+      showView(button.dataset.view);
+      if (!currentRun && root.dataset.impl === "bpo") caption.textContent = button.dataset.hint || initialCaption;
+    });
     for (const button of expanders) {
       button.addEventListener("click", () => showDetails(button, button.getAttribute("aria-expanded") !== "true"));
     }

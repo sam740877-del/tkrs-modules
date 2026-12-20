@@ -5,8 +5,8 @@
 
   const master = "Мастер КРС-7";
   const service = "Энергослужба КРС";
-  const technician = "Монтёр КРС-7";
-  const chief = "Начальник участка";
+  const technician = "Электромонтёр КРС-7";
+  const chief = "Главный энергетик";
   const scenarios = {
     requests: {
       name: "Модуль учёта заявок",
@@ -31,7 +31,7 @@
       owner: "КРС-7 · Плановая замена",
       meta: "Причина · подходит срок поверки",
       reason: "Нужно сверить номер установленного прибора.",
-      prompt: "У газоанализатора ДЕМО-014 скоро истекает поверка. Передайте сведения о замене начальнику.",
+      prompt: "У газоанализатора ДЕМО-014 скоро истекает поверка. Передайте сведения о замене главному энергетику.",
       states: {
         draft: [technician, "Замена не оформлена"],
         review: [chief, "На подтверждении"],
@@ -41,7 +41,8 @@
       },
     },
   };
-  let scenarioKey = "requests";
+  const requestedScenario = new URLSearchParams(location.search).get("scenario");
+  let scenarioKey = requestedScenario === "elektro" ? "elektro" : "requests";
   let scenario = scenarios[scenarioKey];
   let stage = "draft";
   let returns = 0;
@@ -142,7 +143,7 @@
     form.addEventListener("submit", event => {
       event.preventDefault();
       if (dispute) {
-        step("disputed", scenario.reason, "Начальник оспорил замену. В реестре у КРС-7 по-прежнему числится ДЕМО-014.");
+        step("disputed", scenario.reason, "Главный энергетик оспорил замену. В реестре у КРС-7 по-прежнему числится ДЕМО-014.");
       } else {
         returns++;
         step("retry", scenario.reason, "Заявка №1 снова в работе. Исправьте замечание мастера и сдайте работу повторно.");
@@ -204,8 +205,8 @@
 
   function renderElectroActions() {
     if (stage === "draft") {
-      actions.append(button("Отправить начальнику", () => step("review", "Отправить начальнику",
-        "Запрос передан начальнику участка. Проверьте номера приборов и причину замены."), "primary"));
+      actions.append(button("Отправить энергетику", () => step("review", "Отправить энергетику",
+        "Запрос передан главному энергетику. Проверьте номера приборов и причину замены."), "primary"));
     } else if (stage === "review") {
       actions.append(
         button("Подтвердить замену", () => step("approved", "Подтвердить замену", "Замена подтверждена. В реестре у КРС-7 теперь числится ДЕМО-028."), "primary"),
