@@ -2,7 +2,7 @@ const viewer = document.querySelector('#screen-viewer');
 const viewerImage = document.querySelector('#viewer-image');
 const viewerCaption = document.querySelector('#screen-caption');
 const viewerOriginal = document.querySelector('#viewer-original');
-const screenRevision = 'oilfield-adaptation-20261220';
+const screenRevision = 'workflow-release-20261220';
 
 for (const link of document.querySelectorAll('[data-screen], [data-enlarge]')) {
   link.addEventListener('click', (event) => {

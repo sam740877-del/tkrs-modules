@@ -17,10 +17,10 @@
   <meta property="og:image:height" content="538">
   <meta property="og:image:alt" content="Фирменный знак модулей ТКРС — станок-качалка">
   <link rel="icon" type="image/png" href="../assets/pumpjack.png">
-  <link rel="stylesheet" href="../layout.css?v=oilfield-adaptation-20261220">
+  <link rel="stylesheet" href="../layout.css?v=workflow-release-20261220">
   <script defer src="../metrika.js"></script>
-  <script defer src="../site.js?v=oilfield-adaptation-20261220"></script>
-  <script defer src="../module-page.js?v=oilfield-adaptation-20261220"></script>
+  <script defer src="../site.js?v=workflow-release-20261220"></script>
+  <script defer src="../module-page.js?v=workflow-release-20261220"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -32,7 +32,8 @@
       </a>
       <nav aria-label="Разделы страницы">
         <a href="../#modules" data-theme-link data-metrika-goal="demo_catalog">Все модули</a>
-        <a href="#guide">Инструкция</a>
+        <a href="#guide">Замена из MAX</a>
+        <a href="#operations">Работа в программе</a>
         <a href="#start">Установка</a>
       </nav>
       <div class="header-tools">
@@ -59,10 +60,10 @@
           <a class="text-link" href="../?scenario=elektro#max" data-theme-link data-metrika-goal="max_examples">Попробовать сценарий в MAX на сайте</a>
         </div>
         <figure class="hero-screen">
-          <a class="screen-clip" href="../assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Реестр приборов и их размещение по бригадам" aria-label="Увеличить снимок «Реестр приборов и их размещение по бригадам»">
-            <img src="../assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Реестр электрооборудования с номерами приборов, местами учёта и сроками поверок" fetchpriority="high">
+          <a class="screen-clip" href="../assets/prototype/registry-light.webp?v=workflow-release-20261220" data-screen data-caption="Реестр приборов и их размещение по бригадам" aria-label="Увеличить снимок «Реестр приборов и их размещение по бригадам»">
+            <img src="../assets/prototype/registry-light.webp?v=workflow-release-20261220" width="1920" height="1080" alt="Реестр электрооборудования с номерами приборов, местами учёта и сроками поверок" fetchpriority="high">
           </a>
-          <figcaption><span>Реестр приборов и их размещение по бригадам · тестовые данные</span><a data-enlarge href="../assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+          <figcaption><span>Реестр приборов и их размещение по бригадам · тестовые данные</span><a data-enlarge href="../assets/prototype/registry-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
         </figure>
       </div>
     </section>
@@ -73,41 +74,83 @@
       </div>
       <article class="module-row">
         <div class="module-copy">
-          <h3>1. Проверьте срок и место учёта</h3>
-          <p class="promise">Откройте «Поверки» и выберите ближайшие сроки. Найдите прибор, сверьте его номер и бригаду. Срок предупреждения можно изменить в настройках.</p>
-          <p>На складе подберите исправный прибор того же типа. Сверьте дату поверки с документом в карточке. При просроченной обязательной поверке программа заблокирует выдачу.</p>
+          <h3>1. Найдите прибор и проверьте замену</h3>
+          <p class="promise">В реестре введите номер или название прибора. Чтобы сократить список, выберите бригаду, склад или тип оборудования. Для примера по запросу «Газоанализатор» показано 10 из 98 записей.</p>
+          <p>Откройте карточку складского прибора и сверьте состояние и дату поверки. Для замены нужен исправный прибор подходящего типа с действующей обязательной поверкой. Если срок прошёл или дата обязательной поверки отсутствует, программа заблокирует выдачу.</p>
         </div>
         <figure class="module-screen">
-          <a class="screen-clip" href="../assets/prototype/verifications-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Приборы с ближайшими сроками поверки" aria-label="Увеличить снимок «Приборы с ближайшими сроками поверки»">
-            <img src="../assets/prototype/verifications-light.webp?v=oilfield-adaptation-20261220" width="1920" height="1080" alt="Список поверок с номерами оборудования и датами следующей поверки" loading="lazy">
+          <a class="screen-clip" href="../assets/prototype/sync-electro-draft-light.webp?v=workflow-release-20261220" data-screen data-caption="Поиск по типу: газоанализаторы на складе и в бригадах" aria-label="Увеличить результаты поиска газоанализаторов">
+            <img src="../assets/prototype/sync-electro-draft-light.webp?v=workflow-release-20261220" width="1600" height="900" alt="Десять газоанализаторов в результатах поиска со сроками поверок и местом учёта" loading="lazy">
           </a>
-          <figcaption><span>Приборы с ближайшими сроками поверки</span><a data-enlarge href="../assets/prototype/verifications-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+          <figcaption><span>Поиск газоанализаторов до замены</span><a data-enlarge href="../assets/prototype/sync-electro-draft-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
         </figure>
       </article>
       <article class="module-row">
         <div class="module-copy">
-          <h3>2. Сверьте оба номера</h3>
+          <h3>2. Электромонтёр сообщает о замене в MAX</h3>
           <p class="promise">После замены электромонтёр или специалист КИП отправляет через MAX номер снятого прибора ДЕМО-014 и установленного ДЕМО-028.</p>
-          <p>Главный энергетик или заместитель открывает входящий запрос. До подтверждения в реестре КРС-7 остаётся ДЕМО-014. Если номер не совпал, замену можно оспорить и указать причину.</p>
+          <p>Главный энергетик или заместитель получает уведомление и сверяет оба номера во входящем запросе. До подтверждения в реестре КРС-7 остаётся ДЕМО-014. Если сведения расходятся, запрос можно вернуть с причиной.</p>
         </div>
         <figure class="module-screen">
-          <a class="screen-clip" href="../assets/prototype/sync-electro-review-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Запрос о замене ждёт подтверждения" aria-label="Увеличить снимок «Запрос о замене ждёт подтверждения»">
-            <img src="../assets/prototype/sync-electro-review-light.webp?v=oilfield-adaptation-20261220" width="1600" height="900" alt="Входящий запрос о замене ДЕМО-014 на ДЕМО-028 в бригаде КРС-7" loading="lazy">
+          <a class="screen-clip" href="../assets/prototype/sync-electro-review-light.webp?v=workflow-release-20261220" data-screen data-caption="Запрос о замене ждёт подтверждения" aria-label="Увеличить снимок «Запрос о замене ждёт подтверждения»">
+            <img src="../assets/prototype/sync-electro-review-light.webp?v=workflow-release-20261220" width="1600" height="900" alt="Входящий запрос о замене ДЕМО-014 на ДЕМО-028 в бригаде КРС-7" loading="lazy">
           </a>
-          <figcaption><span>Запрос о замене ждёт подтверждения</span><a data-enlarge href="../assets/prototype/sync-electro-review-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+          <figcaption><span>Запрос о замене ждёт подтверждения</span><a data-enlarge href="../assets/prototype/sync-electro-review-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
         </figure>
       </article>
       <article class="module-row">
         <div class="module-copy">
-          <h3>3. Проверьте запись в реестре</h3>
-          <p class="promise">Подтвердите замену в программе или в MAX. Откройте реестр, выберите КРС-7 и убедитесь, что теперь за бригадой числится ДЕМО-028.</p>
-          <p>Дважды нажмите на строку прибора и откройте «Документы». Отсюда можно открыть и распечатать копию паспорта или свидетельства о поверке.</p>
+          <h3>3. Подтвердите замену и проверьте реестр</h3>
+          <p class="promise">Главный энергетик подтверждает замену в программе или в MAX. В тех же результатах поиска теперь ДЕМО-028 числится за КРС-7, а снятый ДЕМО-014 — на складе.</p>
+          <p>Сведения об обоих приборах сохраняются в реестре, а передачу можно проверить по истории перемещений.</p>
         </div>
         <figure class="module-screen">
-          <a class="screen-clip" href="../assets/prototype/sync-electro-approved-light.webp?v=oilfield-adaptation-20261220" data-screen data-caption="Новый прибор закреплён за КРС-7" aria-label="Увеличить снимок «Новый прибор закреплён за КРС-7»">
-            <img src="../assets/prototype/sync-electro-approved-light.webp?v=oilfield-adaptation-20261220" width="1600" height="900" alt="Реестр КРС-7 сразу после подтверждения замены газоанализатора на ДЕМО-028" loading="lazy">
+          <a class="screen-clip" href="../assets/prototype/sync-electro-approved-light.webp?v=workflow-release-20261220" data-screen data-caption="Новый прибор закреплён за КРС-7" aria-label="Увеличить снимок «Новый прибор закреплён за КРС-7»">
+            <img src="../assets/prototype/sync-electro-approved-light.webp?v=workflow-release-20261220" width="1600" height="900" alt="Реестр КРС-7 сразу после подтверждения замены газоанализатора на ДЕМО-028" loading="lazy">
           </a>
-          <figcaption><span>Новый прибор закреплён за КРС-7</span><a data-enlarge href="../assets/prototype/sync-electro-approved-light.webp?v=oilfield-adaptation-20261220">Увеличить</a></figcaption>
+          <figcaption><span>Новый прибор закреплён за КРС-7</span><a data-enlarge href="../assets/prototype/sync-electro-approved-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
+        </figure>
+      </article>
+    </section>
+    <section class="shell section-space" id="operations" aria-labelledby="operations-title">
+      <div class="section-heading"><h2 id="operations-title">Что ещё можно сделать в программе</h2></div>
+      <article class="module-row">
+        <div class="module-copy">
+          <h3>Оцените запас перед выдачей</h3>
+          <p class="promise">На «Складе» по каждому типу видно, сколько единиц готово к выдаче, сколько неисправно и где истекла поверка.</p>
+          <p>Если последняя пригодная единица выдана, программа выделит тип красным и покажет, что выдать нечего. Нажмите на число, чтобы открыть список с нужным фильтром.</p>
+        </div>
+        <figure class="module-screen">
+          <a class="screen-clip" href="../assets/prototype/stock-light.webp?v=workflow-release-20261220" data-screen data-caption="Склад: готовые к выдаче, неисправные и просроченные единицы" aria-label="Увеличить остатки на складе"><img src="../assets/prototype/stock-light.webp?v=workflow-release-20261220" width="1920" height="1080" alt="Остатки на складе по типам, состояние и сроки поверки" loading="lazy"></a>
+          <figcaption><span>Раздел «Склад»</span><a data-enlarge href="../assets/prototype/stock-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
+        </figure>
+      </article>
+      <article class="module-row">
+        <div class="module-copy">
+          <h3>Отправьте приборы на поверку и примите обратно</h3>
+          <p class="promise">Отметьте единицы в окне «Отправка на поверку». Затем найдите их в окне «Приём с поверки».</p>
+          <p>Укажите результат и дату следующей поверки из документа. Годный прибор вернётся на склад. К его карточке можно прикрепить новое свидетельство.</p>
+        </div>
+        <div class="module-dialogs">
+          <figure class="module-screen">
+            <a class="screen-clip dialog-shot" href="../assets/prototype/verification-send-light.webp?v=workflow-release-20261220" data-screen data-caption="Отправка оборудования на поверку" aria-label="Увеличить окно отправки на поверку"><img src="../assets/prototype/verification-send-light.webp?v=workflow-release-20261220" width="672" height="597" alt="Окно выбора оборудования для отправки на поверку" loading="lazy"></a>
+            <figcaption><span>Отправка на поверку</span><a data-enlarge href="../assets/prototype/verification-send-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
+          </figure>
+          <figure class="module-screen">
+            <a class="screen-clip dialog-shot" href="../assets/prototype/verification-return-light.webp?v=workflow-release-20261220" data-screen data-caption="Приём оборудования с поверки" aria-label="Увеличить окно приёма с поверки"><img src="../assets/prototype/verification-return-light.webp?v=workflow-release-20261220" width="692" height="655" alt="Окно приёма с поверки с вердиктом и датой следующей поверки" loading="lazy"></a>
+            <figcaption><span>Приём с поверки</span><a data-enlarge href="../assets/prototype/verification-return-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="module-row">
+        <div class="module-copy">
+          <h3>Восстановите бумажную копию документа</h3>
+          <p class="promise">Откройте «Документы» в карточке прибора или найдите файл в общем проводнике. Там видно, к какому прибору прикреплены паспорт, свидетельство или акт.</p>
+          <p>Если бумажная копия потерялась, откройте прикреплённый PDF и распечатайте его. Если копию раньше не прикладывали, реестр покажет, какого документа не хватает.</p>
+        </div>
+        <figure class="module-screen">
+          <a class="screen-clip" href="../assets/prototype/docs-explorer-light.webp?v=workflow-release-20261220" data-screen data-caption="Проводник документов по оборудованию" aria-label="Увеличить проводник документов"><img src="../assets/prototype/docs-explorer-light.webp?v=workflow-release-20261220" width="1440" height="912" alt="Проводник с прикреплёнными документами оборудования и отметками об отсутствующих копиях" loading="lazy"></a>
+          <figcaption><span>Документы по единицам оборудования</span><a data-enlarge href="../assets/prototype/docs-explorer-light.webp?v=workflow-release-20261220">Увеличить</a></figcaption>
         </figure>
       </article>
     </section>
@@ -142,7 +185,7 @@
   <dialog id="screen-viewer" aria-labelledby="screen-caption" closedby="any">
     <div class="viewer-bar"><p id="screen-caption"></p><form class="viewer-controls" method="dialog"><button class="viewer-close" aria-label="Закрыть скриншот" autofocus>×</button></form></div>
     <img id="viewer-image" alt="">
-    <a class="viewer-original" id="viewer-original" href="../assets/prototype/registry-light.webp?v=oilfield-adaptation-20261220" target="_blank" rel="noopener">Открыть оригинал</a>
+    <a class="viewer-original" id="viewer-original" href="../assets/prototype/registry-light.webp?v=workflow-release-20261220" target="_blank" rel="noopener">Открыть оригинал</a>
   </dialog>
 </body>
 </html>

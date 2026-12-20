@@ -169,6 +169,8 @@ figcaption a { min-height: 44px; display: inline-flex; align-items: center; font
 .section-heading p, .module-copy p, .module-copy li, .field p, .implementation-grid p, .contact p { color: var(--muted); }
 .section-heading p { margin-top: 14px; max-width: 65ch; }
 .module-row { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(28px, 7vw, 100px); align-items: center; padding-block: clamp(28px, 5vw, 68px); border-bottom: 1px solid var(--line); }
+.module-dialogs { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.module-dialogs .dialog-shot { aspect-ratio: 1; }
 .module-copy p, .module-copy ul { max-width: 48ch; }
 .module-copy p + p, .implementation-grid p + p { margin-top: 10px; }
 .promise { margin-top: 14px; color: var(--text) !important; font-size: clamp(1.03rem, 1.65vw, 1.36rem); font-weight: 670; line-height: 1.35; }
@@ -245,7 +247,7 @@ html:has(#screen-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 1050px) {
   .masthead-inner { grid-template-columns: auto 1fr; gap: 4px 16px; }
-  .masthead nav { grid-row: 2; grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  .masthead nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; row-gap: 0; border-top: 1px solid var(--line); }
   .hero-grid { gap: 30px; }
 }
 @media (max-width: 760px) {
