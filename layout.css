@@ -145,6 +145,8 @@ h3 { font-size: clamp(1.65rem, 2.85vw, 3.05rem); }
 .demo-panel { max-width: 490px; margin-top: 18px; padding: 12px 14px; scroll-margin-top: 20px; background: var(--well); border: 1px solid var(--line); border-radius: 8px; }
 .module-copy .demo-panel p + p { margin-top: 4px; }
 .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 12px; }
+.demo-it-links { gap: 0 14px; margin-top: 4px; }
+.demo-it-links .text-link { min-height: 40px; font-size: .84rem; }
 .demo-guide { white-space: nowrap; }
 .demo-show { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); font-size: .86rem; }
 .demo-show + .demo-show { margin-left: 14px; }

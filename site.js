@@ -23,14 +23,6 @@ if (topic) {
   setupQuestionForm(topic);
 }
 
-const demoReleases = {
-  elektro: '1.6.6 · 135 МБ',
-  zayavki: '3.6.5 · 142 МБ',
-};
-for (const label of document.querySelectorAll('[data-demo-release]')) {
-  label.textContent = demoReleases[label.dataset.demoRelease] || '';
-}
-
 for (const button of document.querySelectorAll('[data-copy-download]')) {
   const transfer = button.closest('.demo-transfer');
   const link = button.closest('.demo-panel').querySelector('a[download]');
