@@ -2,6 +2,7 @@
   if (location.origin !== 'https://oil-service.cv') return;
 
   const counter = 115212977;
+  const showRequestGoals = new Map([['БПО', 'request_bpo_sent'], ['ТБ', 'request_tb_sent']]);
   const queue = window.ym = window.ym || function () {
     (queue.a ??= []).push(arguments);
   };
@@ -24,5 +25,9 @@
   });
   document.addEventListener('contact-draft-copied', () => {
     window.ym(counter, 'reachGoal', 'contact_copy');
+  });
+  document.addEventListener('show-request-sent', (event) => {
+    const goal = showRequestGoals.get(event.detail);
+    if (goal) window.ym(counter, 'reachGoal', goal);
   });
 })();

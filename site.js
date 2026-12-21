@@ -78,7 +78,7 @@ function setupContact(topic) {
   for (const link of document.querySelectorAll('[data-topic]')) {
     link.addEventListener('click', () => {
       topic.value = link.dataset.topic;
-      resetDraft();
+      topic.dispatchEvent(new Event('change'));
     });
   }
 
@@ -112,11 +112,25 @@ function setupContact(topic) {
 function setupQuestionForm(topic) {
   const form = document.querySelector('#question-form');
   const status = document.querySelector('#question-status');
+  const panel = document.querySelector('#question-panel');
   const endpoint = form.dataset.questionEndpoint;
   const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const showIntent = new URLSearchParams(location.search).get('intent') === 'show';
+  const isShowRequest = () => showIntent && (topic.value === 'БПО' || topic.value === 'ТБ');
+  const send = form.querySelector('button[type="submit"]');
+
+  const updateFormLabels = () => {
+    const show = isShowRequest();
+    panel.querySelector('summary').textContent = show ? 'Запросить показ' : 'Задать вопрос';
+    form.querySelector('[for="question-message"]').textContent = show ? 'Что хотите посмотреть' : 'Ваш вопрос';
+    send.textContent = show ? 'Отправить заявку на показ' : 'Отправить вопрос';
+  };
+
+  if (isShowRequest()) panel.open = true;
+  updateFormLabels();
+  topic.addEventListener('change', updateFormLabels);
   if (!endpoint && !preview) return;
 
-  const send = form.querySelector('button[type="submit"]');
   form.hidden = false;
   if (preview) status.textContent = 'Локальный пример. Письмо не отправляется.';
 
@@ -125,29 +139,43 @@ function setupQuestionForm(topic) {
     const fields = new FormData(form);
     const reply = fields.get('reply').trim();
     const message = fields.get('message').trim();
+    const selectedTopic = topic.value;
+    const show = isShowRequest();
     if (reply.length < 3 || message.length < 5) {
       status.textContent = 'Укажите контакт для ответа и напишите вопрос.';
       return;
     }
     if (preview) {
-      status.textContent = 'Форма проверена. В локальном примере письмо не отправляется.';
+      status.textContent = show
+        ? 'Заявка на показ проверена. В локальном примере письмо не отправляется.'
+        : 'Форма проверена. В локальном примере письмо не отправляется.';
       return;
     }
 
     send.disabled = true;
-    status.textContent = 'Отправляем вопрос…';
+    status.textContent = show ? 'Отправляем заявку…' : 'Отправляем вопрос…';
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({topic: topic.value, reply, message, website: fields.get('website')}),
+        body: JSON.stringify({
+          topic: selectedTopic,
+          reply,
+          message: show ? `Заявка на показ\n\n${message}` : message,
+          website: fields.get('website'),
+        }),
         signal: AbortSignal.timeout(15000),
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error('Question was not delivered');
       form.reset();
-      status.textContent = 'Вопрос отправлен. Ответим по указанному контакту.';
+      status.textContent = show
+        ? 'Заявка на показ отправлена. Ответим по указанному контакту.'
+        : 'Вопрос отправлен. Ответим по указанному контакту.';
+      if (show) document.dispatchEvent(new CustomEvent('show-request-sent', {detail: selectedTopic}));
     } catch {
-      status.textContent = 'Не удалось отправить вопрос. Попробуйте ещё раз или напишите на почту.';
+      status.textContent = show
+        ? 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на почту.'
+        : 'Не удалось отправить вопрос. Попробуйте ещё раз или напишите на почту.';
     } finally {
       send.disabled = false;
     }
