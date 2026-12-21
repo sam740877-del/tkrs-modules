@@ -25,7 +25,7 @@ def render(site: Path, target: str, *, indexable: bool = False, question_endpoin
     if parsed.scheme != "https" or not parsed.hostname or parsed.query or parsed.fragment:
         raise ValueError("The publication must have a base HTTPS URL")
     target = target.rstrip("/") + "/"
-    pages = (site / "index.html", *sorted(site.glob("*/index.html")))
+    pages = (site / "index.html", *sorted(path for path in site.rglob("index.html") if path.parent != site))
     local_download = re.compile(r"""\bhref\s*=\s*["'](?:\.{1,2}/)*/?downloads/""", re.IGNORECASE)
     for index in pages:
         if local_download.search(index.read_text(encoding="utf-8")):
@@ -116,7 +116,7 @@ def render_page(site: Path, index: Path, target: str, *, indexable: bool,
         html = html.replace(robots, f'<link rel="canonical" href="{target}{page}">')
     if explicit_index:
         # GitVerse resolves the root index but requires filenames in subdirectories.
-        html = re.sub(r'''(\bhref=["'](?:\./|\.\./)(?:elektro|zayavki|bpo|tb)/)(?=[?#"'])''',
+        html = re.sub(r'''(\bhref=["'](?:\./|\.\./)+(?:elektro|zayavki|bpo|tb|praktika(?:/(?:poverki|selektor|bpo|tb))?)/)(?=[?#"'])''',
                       r"\g<1>index.html", html)
     index.write_text(html, encoding="utf-8")
 

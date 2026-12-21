@@ -4,7 +4,10 @@
   const steps = {
     bpo: [
       ['[aria-controls="impl-unit-2207"]', "Элеватор ЭЛ-2207 уже в бригаде КРС-1. Через шесть дней истекает срок дефектоскопии."],
+      ["#impl-unit-docs-tab", "Во вкладке «Документы» сразу видно, что копия паспорта отсутствует."],
+      ["#impl-unit-act", "Акт дефектоскопии можно открыть из той же карточки."],
       ['[aria-controls="impl-unit-2208"]', "ЭЛ-2208 сейчас на складе. Срок дефектоскопии до 4 февраля."],
+      ['[aria-controls="impl-unit-gauge"]', "У манометра свой срок поверки и отдельное свидетельство."],
       ['[data-view="consumables"]', "В отдельном разделе видно, сколько расходников выдали по норме."],
       ['[aria-controls="impl-issue"]', "Открываем выдачу отрезных кругов по бригаде."],
       ["#impl-quantity", "Если выдать 12 шт., расход превысит норму на 4 шт.", 12],
@@ -16,15 +19,20 @@
       ['[aria-controls="impl-vehicle-detail"]', "Пропуск на вагон истекает через 8 дней. Вагон уже на объекте."],
       ['[aria-controls="impl-vehicle-copy"]', "Ответственный и копия пропуска доступны из карточки."],
       ['[data-view="people"]', "Тот же контроль действует для документов сотрудников."],
+      ['[aria-controls="impl-migrant-detail"]', "Патент заканчивается за четыре дня до конца вахты. Кадры успевают проверить основание до выезда."],
       ['[aria-controls="impl-person-detail"]', "У бурильщика на вахте срок обучения истекает через 5 дней."],
       ['[aria-controls="impl-person-copy"]', "Из карточки открывается учебная копия протокола проверки знаний."],
       ['[aria-controls="impl-person-pass"]', "Личный пропуск помощника бурильщика истекает через 7 дней. Он уже на объекте."],
       ['[aria-controls="impl-person-pass-copy"]', "В учебной копии виден срок действия личного пропуска."],
+      ['[data-view="gear"]', "По номеру стропа видно, когда нужна очередная проверка."],
+      ['[aria-controls="impl-gear-detail"]', "Для СТ-041, который уже в бригаде, подбираем готовый строп со склада."],
+      ["[data-sling-confirm]", "СТ-058 выдан бригаде. СТ-041 направлен на проверку. Оба движения видны в журнале."],
     ],
   };
 
   const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrowScreen = matchMedia("(max-width: 760px)");
   let stopActiveDemo;
 
   for (const root of document.querySelectorAll("[data-impl]")) {
@@ -42,6 +50,7 @@
     const initialCaption = caption.textContent;
     let currentRun;
     let target;
+    let mobileRow;
 
     function showView(view) {
       for (const button of views) button.setAttribute("aria-pressed", button.dataset.view === view);
@@ -77,11 +86,18 @@
       target = undefined;
     }
 
+    function clearMobileRow() {
+      mobileRow?.parentElement.removeAttribute("data-demo-one-row");
+      mobileRow?.removeAttribute("data-demo-current");
+      mobileRow = undefined;
+    }
+
     function stop(message) {
       if (!currentRun) return;
       currentRun = undefined;
       stopActiveDemo = undefined;
       clearTarget();
+      clearMobileRow();
       cursor.hidden = true;
       playIcon.textContent = "▶";
       playLabel.textContent = "Повторить";
@@ -107,6 +123,9 @@
       currentRun = run;
       stopActiveDemo = takeControl;
       for (const button of expanders) showDetails(button, false);
+      root.querySelector('[data-card-tabs] [role="tab"]')?.click();
+      root.querySelector('[data-sling-reset]')?.click();
+      for (const documentView of root.querySelectorAll('.case-document[open]')) documentView.open = false;
       showView(views[0].dataset.view);
       if (quantity) {
         quantity.value = "4";
@@ -119,15 +138,29 @@
       cursor.hidden = false;
       cursor.style.transition = "none";
       cursor.style.transform = "translate(12px, 8px)";
+      if (narrowScreen.matches) {
+        root.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+      }
       await delay(180);
 
       for (const [selector, description, value] of steps[root.dataset.impl]) {
         if (currentRun !== run) return;
         clearTarget();
         target = root.querySelector(selector);
-        const bounds = target.getBoundingClientRect();
-        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-          target.scrollIntoView({ block: "nearest", behavior: "instant" });
+        if (narrowScreen.matches) {
+          if (target.matches("[data-view]")) clearMobileRow();
+          if (target.matches(".impl-pane > [data-expand]")) {
+            if (mobileRow) showDetails(mobileRow, false);
+            clearMobileRow();
+            mobileRow = target;
+            mobileRow.setAttribute("data-demo-current", "");
+            mobileRow.parentElement.setAttribute("data-demo-one-row", "");
+          }
+        } else {
+          const bounds = target.getBoundingClientRect();
+          if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+            target.scrollIntoView({ block: "nearest", behavior: "instant" });
+          }
         }
         const motion = !reducedMotion.matches && getComputedStyle(cursor).display !== "none";
         cursor.style.transition = motion ? "transform 440ms ease-out" : "none";
@@ -144,7 +177,7 @@
           updateQuantity();
         }
         caption.textContent = description;
-        if (root.dataset.impl === "bpo" && caption.getBoundingClientRect().bottom > window.innerHeight) {
+        if (!narrowScreen.matches && caption.getBoundingClientRect().bottom > window.innerHeight) {
           caption.scrollIntoView({ block: "nearest", behavior: "instant" });
         }
         await delay(1250);

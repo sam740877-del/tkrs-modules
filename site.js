@@ -7,7 +7,10 @@ const screenRevision = 'workflow-release-20261220';
 for (const link of document.querySelectorAll('[data-screen], [data-enlarge]')) {
   link.addEventListener('click', (event) => {
     if (typeof viewer.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const screen = link.closest('figure').querySelector('[data-screen]');
+    const screen = link.matches('[data-screen]')
+      ? link
+      : link.closest('figure')?.querySelector('[data-screen]');
+    if (!screen) return;
     event.preventDefault();
     viewerImage.src = screen.href;
     viewerImage.alt = screen.querySelector('img').alt;

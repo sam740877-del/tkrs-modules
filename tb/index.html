@@ -18,8 +18,10 @@
   <link rel="icon" type="image/png" href="../assets/pumpjack.png">
   <link rel="stylesheet" href="../layout.css?v=workflow-release-20261220">
   <link rel="stylesheet" href="../implementation-tour.css?v=workflow-release-20261220">
+  <link rel="stylesheet" href="../implementation-scenarios.css">
   <script defer src="../site.js?v=workflow-release-20261220"></script>
   <script defer src="../module-page.js?v=workflow-release-20261220"></script>
+  <script defer src="../implementation-scenarios.js"></script>
   <script defer src="../implementation-tour.js?v=workflow-release-20261220"></script>
 </head>
 <body>
@@ -71,7 +73,7 @@
     <section class="shell section-space" id="scenario" aria-labelledby="scenario-title">
       <div class="section-heading">
         <h2 id="scenario-title">Проверьте, кто и что допущено к работе</h2>
-        <p>Откройте документы действующей бригады. Проверьте пропуск сотрудника, срок обучения и пропуска на технику.</p>
+        <p>Проверьте документы людей и техники, разберите срок патента до выезда и оформите учебную замену стропа.</p>
       </div>
       <div class="process-window" data-module-tour>
         <div class="process-bar">
@@ -83,8 +85,10 @@
           <div class="process-nav" role="group" aria-label="Этапы сценария">
             <button class="process-step" type="button" data-tour-target="people" aria-controls="people" aria-pressed="true">Люди</button>
             <button class="process-step" type="button" data-tour-target="learning" aria-controls="learning" aria-pressed="false">Обучение</button>
+            <button class="process-step" type="button" data-tour-target="migration" aria-controls="migration" aria-pressed="false">Иностранный работник</button>
             <button class="process-step" type="button" data-tour-target="vehicles" aria-controls="vehicles" aria-pressed="false">Техника и вагоны</button>
             <button class="process-step" type="button" data-tour-target="renew" aria-controls="renew" aria-pressed="false">Продление</button>
+            <button class="process-step" type="button" data-tour-target="gear" aria-controls="gear" aria-pressed="false">Замена стропа</button>
           </div>
           <section class="process-stage" id="people" aria-labelledby="people-title">
             <h3 id="people-title" tabindex="-1">У бурильщика истекает пропуск</h3>
@@ -106,7 +110,18 @@
               <div><dt>Копия протокола</dt><dd>Не прикреплена</dd></div>
             </dl>
             <details class="process-details"><summary>Кому отработать предупреждение</summary><div>Специалист по охране труда организует проверку знаний и прикладывает копию нового протокола.</div></details>
-            <div class="actions"><button class="button button-outline" type="button" data-tour-target="vehicles">Проверить технику и вагон <span aria-hidden="true">→</span></button></div>
+            <div class="actions"><button class="button button-outline" type="button" data-tour-target="migration">Сверить срок патента <span aria-hidden="true">→</span></button></div>
+          </section>
+          <section class="process-stage" id="migration" hidden aria-labelledby="migration-title">
+            <h3 id="migration-title" tabindex="-1">Патент истекает до конца вахты</h3>
+            <p>КРС-1 готовится к выезду. Кадровая служба сверяет срок патента работника ДЕМО-073 с датами вахты.</p>
+            <dl class="process-facts">
+              <div><dt>Патент до</dt><dd>25.12.2026</dd></div>
+              <div><dt>Вахта</dt><dd>21–29.12.2026</dd></div>
+              <div><dt>Нужно сверить</dt><dd>26–29 декабря</dd></div>
+            </dl>
+            <div class="case-notice"><strong>Четыре дня вахты без подтверждённого срока</strong>Кадровая служба проверит основание для работы до выезда. Если подтверждения нет, мастер подготовит замену.</div>
+            <div class="actions"><button class="button button-outline" type="button" data-tour-target="vehicles">Проверить пропуска техники <span aria-hidden="true">→</span></button></div>
           </section>
           <section class="process-stage" id="vehicles" hidden aria-labelledby="vehicles-title">
             <h3 id="vehicles-title" tabindex="-1">На объекте у вагона истекает пропуск</h3>
@@ -127,11 +142,32 @@
               <div><dt>Новый срок</dt><dd>28.01.2027</dd></div>
               <div><dt>Копия пропуска</dt><dd>Прикреплена</dd></div>
             </dl>
-            <div class="actions"><button class="button button-outline" type="button" data-tour-target="people">Вернуться к документам людей <span aria-hidden="true">→</span></button></div>
+            <div class="actions"><button class="button button-outline" type="button" data-tour-target="gear">Разобрать замену стропа <span aria-hidden="true">→</span></button></div>
+          </section>
+          <section class="process-stage" id="gear" hidden aria-labelledby="gear-title" data-sling-demo>
+            <h3 id="gear-title" tabindex="-1">Строп нужно заменить в ходе вахты</h3>
+            <p>В этом примере до конца вахты нужно заменить строп и зафиксировать, куда ушла каждая единица.</p>
+            <div data-sling-before>
+              <dl class="process-facts">
+                <div><dt>В бригаде</dt><dd>СТ-041 · проверка до 24.12.2026</dd></div>
+                <div><dt>На замену</dt><dd>СТ-058 · склад</dd></div>
+                <div><dt>Проверка СТ-058</dt><dd>До 19.02.2027</dd></div>
+              </dl>
+              <div class="actions"><button class="case-action" type="button" data-sling-confirm>Оформить учебную замену</button></div>
+            </div>
+            <div data-sling-after hidden>
+              <p class="case-success" tabindex="-1"><strong>За КРС-1 числится СТ-058</strong>Оба перемещения внесены в учебный журнал.</p>
+              <ul class="case-moves">
+                <li><strong>Снят СТ-041</strong> · КРС-1 → участок проверки</li>
+                <li><strong>Выдан СТ-058</strong> · склад → КРС-1</li>
+              </ul>
+              <div class="actions"><button class="case-action" type="button" data-sling-reset>Повторить замену</button></div>
+            </div>
           </section>
         </div>
       </div>
       <a class="text-link" href="../bpo/?stage=wagon#scenario" data-theme-link>Как в БПО учитывают вагон и техпаспорт →</a>
+      <p><a class="text-link" href="../praktika/tb/" data-theme-link>Практика ТБ · пропуска, обучение, документы и снаряжение →</a></p>
       <div class="impl-benefits">
         <section><h3>Люди в работе</h3><p>Заранее видны истекающие личные пропуска, удостоверения и сроки обучения.</p></section>
         <section><h3>Техника на объекте</h3><p>Сроки пропусков автомобилей, вагонов и другой техники выделяются с учётом статуса.</p></section>
